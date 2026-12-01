@@ -26,6 +26,17 @@
     return fresh();
   }
   var S = load();
+  (function () {
+    var G = window.GUESTS || [], rev = window.GUESTS_REV || 0;
+    if (!G.length || S.guestRev === rev) return;
+    var have = {}; S.guests.forEach(function (g) { have[String(g.name).trim().toLowerCase()] = 1; });
+    G.forEach(function (r) {
+      if (have[r[0].toLowerCase()]) return;
+      S.guests.push({ id: uid(), name: r[0], side: '', party: r[1] || 1, tier: r[2] || '', rsvp: 'Not invited yet', meal: '', table: '', notes: '' });
+    });
+    S.guestRev = rev;
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  })();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
   // ---------- dates ----------
