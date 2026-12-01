@@ -50,11 +50,11 @@
     },
     guests: {
       cols: [
-        { k: 'name', label: 'Name or household' }, { k: 'side', label: 'Side', cls: 'w-m' }, { k: 'party', label: 'Seats', type: 'int', cls: 'w-s' },
+        { k: 'name', label: 'Name or household' }, { k: 'side', label: 'Side', cls: 'w-m' }, { k: 'party', label: 'Seats', type: 'int', cls: 'w-s' }, { k: 'tier', label: 'Priority', cls: 'w-s' },
         { k: 'rsvp', label: 'RSVP', type: 'select', opts: RSVP, cls: 'w-m' }, { k: 'meal', label: 'Meal or allergy' },
         { k: 'table', label: 'Table', cls: 'w-s' }, { k: 'notes', label: 'Notes' }
       ],
-      blank: function () { return { id: uid(), name: '', side: '', party: 1, rsvp: 'Not invited yet', meal: '', table: '', notes: '' }; }, add: 'Add a guest or household'
+      blank: function () { return { id: uid(), name: '', side: '', party: 1, tier: '', rsvp: 'Not invited yet', meal: '', table: '', notes: '' }; }, add: 'Add a guest or household'
     },
     vendors: {
       cols: [
@@ -154,6 +154,7 @@
   V.guests = function () {
     var s = stats(), tgt = num(S.settings.guestTarget);
     return '<h1>Guests</h1><p class="lede" id="guest-sum">' + guestSum() + '</p>' + table('guests') +
+      '<button class="btn ghost" id="gimp">Import a guest list (CSV)</button><input type="file" id="gimpf" accept=".csv,text/csv" hidden> <span class="sub">Columns: Name, Seats, Priority. Names already on the list are skipped.</span>' +
       (tgt ? '<p class="lede" style="margin-top:12px">Guest target: ' + tgt + '. ' + (s.listed > tgt ? (s.listed - tgt) + ' over.' : (tgt - s.listed) + ' seats open.') + '</p>' : '');
   };
   function guestSum() { var s = stats(); return '<span class="pill">' + s.listed + ' on the list</span><span class="pill">' + s.yes + ' yes</span><span class="pill">' + s.no + ' no</span><span class="pill">' + s.waiting + ' waiting</span> One row per household. Seats is how many people that row brings.'; }
@@ -262,8 +263,40 @@
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }));
       a.download = 'wedding-plan-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); return;
     }
+    if (el.id === 'gimp') { document.getElementById('gimpf').click(); return; }
     if (el.id === 'imp') { document.getElementById('impf').click(); return; }
     if (el.id === 'reset') { if (confirm('Erase everything on this device and start over?')) { S = fresh(); save(); render(); } return; }
+  });
+  function csvRows(t) {
+    var rows = [], row = [], cur = '', q = false;
+    t = t.replace(/^\uFEFF/, '');
+    for (var i = 0; i < t.length; i++) {
+      var c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cur); cur = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; row.push(cur); cur = ''; rows.push(row); row = []; }
+      else cur += c;
+    }
+    if (cur || row.length) { row.push(cur); rows.push(row); }
+    return rows;
+  }
+  view.addEventListener('change', function (e) {
+    if (e.target.id !== 'gimpf' || !e.target.files[0]) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      var rows = csvRows(String(fr.result)), have = {}, added = 0, skipped = 0;
+      S.guests.forEach(function (g) { have[g.name.trim().toLowerCase()] = 1; });
+      rows.forEach(function (r, i) {
+        var name = (r[0] || '').trim(); if (!name || (i === 0 && /^name/i.test(name))) return;
+        if (have[name.toLowerCase()]) { skipped++; return; }
+        have[name.toLowerCase()] = 1;
+        var g = TABLES.guests.blank(); g.name = name; g.party = num(r[1]) || 1; g.tier = (r[2] || '').trim();
+        S.guests.push(g); added++;
+      });
+      save(); render(); alert(added + ' added' + (skipped ? ', ' + skipped + ' already on the list' : '') + '.');
+    };
+    fr.readAsText(e.target.files[0]);
   });
   view.addEventListener('change', function (e) {
     if (e.target.id !== 'impf' || !e.target.files[0]) return;
