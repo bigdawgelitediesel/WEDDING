@@ -61,3 +61,14 @@ td.w-s { width: 90px; } td.w-m { width: 130px; } td.w-x { width: 40px; text-alig
 .foot { text-align: center; color: var(--muted); font-size: 12px; padding: 0 16px 28px; }
 @media (max-width: 600px) { .names { font-size: 25px; } .hero .big { font-size: 50px; } h1 { font-size: 27px; } }
 @media print { .top nav, .foot, .btn, .del, .addrow { display: none !important; } .top { position: static; } body { background: #fff; } }
+.dir { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.vend { display: flex; flex-direction: column; gap: 6px; }
+.vend .vh { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.vend .vh b { font-size: 16px; } .vend .city { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.vend .price { font-weight: 600; color: var(--accent-dark); } .vend .price.none { color: var(--muted); font-weight: 400; }
+.vend .links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; font-weight: 600; margin-top: auto; padding-top: 4px; }
+.vend .links a { color: var(--accent-dark); }
+.vend .btn { margin: 4px 0 0; align-self: flex-start; padding: 7px 12px; font-size: 13px; }
+.btn[disabled] { opacity: .7; cursor: default; }
+.pill.alt { background: #f5ecdc; color: #8a6a2f; }
+.chk { display: flex; align-items: center; gap: 6px; font-size: 14px; white-space: nowrap; } .chk input { width: 18px; height: 18px; flex: none; accent-color: var(--accent); }

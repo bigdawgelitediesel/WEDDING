@@ -157,7 +157,7 @@
       (tgt ? '<p class="lede" style="margin-top:12px">Guest target: ' + tgt + '. ' + (s.listed > tgt ? (s.listed - tgt) + ' over.' : (tgt - s.listed) + ' seats open.') + '</p>' : '');
   };
   function guestSum() { var s = stats(); return '<span class="pill">' + s.listed + ' on the list</span><span class="pill">' + s.yes + ' yes</span><span class="pill">' + s.no + ' no</span><span class="pill">' + s.waiting + ' waiting</span> One row per household. Seats is how many people that row brings.'; }
-  V.vendors = function () { return '<h1>Vendors</h1><p class="lede">Everyone you are paying, what they cost, and when the balance is due.</p>' + table('vendors', foots.vendors); };
+  V.vendors = function () { return '<h1>My Vendors</h1><p class="lede">Everyone you are paying, what they cost, and when the balance is due.</p>' + table('vendors', foots.vendors); };
   V.dayof = function () { return '<h1>Day Of</h1><p class="lede">The run of the day. The times are a starting template, change them to fit. Print this page for the wedding party and vendors.</p>' + table('dayof') + '<button class="btn ghost" onclick="window.print()">Print</button>'; };
   V.settings = function () {
     var st = S.settings, f = function (k, label, type, ph) { return '<div><label>' + label + '<input data-set="' + k + '" type="' + (type || 'text') + '" value="' + esc(st[k] || '') + '" placeholder="' + (ph || '') + '"></label></div>'; };
@@ -167,6 +167,47 @@
       '<h2>Backup and move</h2><div class="card"><p>Your plan is saved in this browser only. Download a backup, then load it on another phone or computer to carry it over.</p>' +
       '<button class="btn" id="exp">Download backup</button><button class="btn ghost" id="imp">Load a backup</button><input type="file" id="impf" accept=".json" hidden>' +
       '<button class="btn danger" id="reset">Start over</button></div>';
+  };
+
+
+  // ---------- vendor directory (researched list, read only) ----------
+  var DIR = window.DIRECTORY || [], F = { cat: 'All', tier: 'All', q: '', priced: false };
+  function link(u, kind) {
+    u = String(u || '').trim(); if (!u) return '';
+    if (!/^https?:\/\//i.test(u)) {
+      var hnd = u.replace(/^@/, '').replace(/\s+/g, '');
+      if (!/^[A-Za-z0-9._]+$/.test(hnd)) return '';
+      u = kind === 'tiktok' ? 'https://www.tiktok.com/@' + hnd : kind === 'instagram' ? 'https://www.instagram.com/' + hnd + '/' : 'https://' + hnd;
+    }
+    return esc(u);
+  }
+  function hasPrice(v) { return v.price && !/^not published/i.test(v.price); }
+  function picked(v) { return S.vendors.some(function (x) { return x.name === v.name; }); }
+  function dirList() {
+    var q = F.q.toLowerCase(), rows = DIR.map(function (v, i) { return { v: v, i: i }; }).filter(function (r) {
+      var v = r.v;
+      return (F.cat === 'All' || v.category === F.cat) && (F.tier === 'All' || v.tier === F.tier) && (!F.priced || hasPrice(v)) &&
+        (!q || (v.name + ' ' + v.city + ' ' + v.notes + ' ' + v.price).toLowerCase().indexOf(q) >= 0);
+    });
+    if (!rows.length) return '<div class="card empty">No vendors match. Clear a filter.</div>';
+    return '<p class="lede">' + rows.length + ' shown</p><div class="dir">' + rows.map(function (r) {
+      var v = r.v, w = link(v.website, 'web'), ig = link(v.instagram, 'instagram'), tt = link(v.tiktok, 'tiktok'), ps = link(v.price_source, 'web');
+      return '<div class="card vend"><div class="vh"><b>' + esc(v.name) + '</b><span class="city">' + esc(v.city) + '</span></div>' +
+        '<div><span class="pill">' + esc(v.category) + '</span><span class="pill ' + (v.tier === 'indie' ? 'alt' : '') + '">' + (v.tier === 'indie' ? 'Independent' : 'Established') + '</span></div>' +
+        '<div class="price' + (hasPrice(v) ? '' : ' none') + '">' + esc(v.price || 'Not published') + '</div>' +
+        (v.notes ? '<div class="sub">' + esc(v.notes) + '</div>' : '') +
+        '<div class="links">' + (w ? '<a href="' + w + '" target="_blank" rel="noopener">Website</a>' : '') + (ig ? '<a href="' + ig + '" target="_blank" rel="noopener">Instagram</a>' : '') +
+        (tt ? '<a href="' + tt + '" target="_blank" rel="noopener">TikTok</a>' : '') + (ps && ps !== w ? '<a href="' + ps + '" target="_blank" rel="noopener">Price source</a>' : '') + '</div>' +
+        '<button class="btn ' + (picked(v) ? 'ghost' : '') + '" data-pick="' + r.i + '"' + (picked(v) ? ' disabled' : '') + '>' + (picked(v) ? 'On my list' : 'Add to my vendors') + '</button></div>';
+    }).join('') + '</div>';
+  }
+  V.find = function () {
+    if (!DIR.length) return '<h1>Find Vendors</h1><div class="card empty">The vendor research is still being gathered.</div>';
+    var cats = ['All']; DIR.forEach(function (v) { if (cats.indexOf(v.category) < 0) cats.push(v.category); });
+    var opt = function (list, cur, lab) { return list.map(function (o, i) { return '<option value="' + esc(o) + '"' + (o === cur ? ' selected' : '') + '>' + esc(lab ? lab[i] : o) + '</option>'; }).join(''); };
+    return '<h1>Find Vendors</h1><p class="lede">' + DIR.length + ' vendors from Cheyenne to Loveland. Prices are what each vendor had published when this was researched (' + esc(window.DIRECTORY_DATE || '') + '). Confirm with the vendor before you count on a number.</p>' +
+      '<div class="addrow"><select id="f-cat">' + opt(cats, F.cat) + '</select><select id="f-tier">' + opt(['All', 'mainstream', 'indie'], F.tier, ['Established and independent', 'Established', 'Independent (Instagram, TikTok)']) + '</select>' +
+      '<input id="f-q" placeholder="Search name, city, notes" value="' + esc(F.q) + '"><label class="chk"><input type="checkbox" id="f-priced"' + (F.priced ? ' checked' : '') + '> Has a price</label></div><div id="dir-list">' + dirList() + '</div>';
   };
 
   // ---------- render ----------
@@ -187,6 +228,7 @@
   // ---------- events ----------
   view.addEventListener('change', function (e) {
     var el = e.target, d = el.dataset;
+    if (el.id === 'f-cat' || el.id === 'f-tier' || el.id === 'f-priced') { F.cat = document.getElementById('f-cat').value; F.tier = document.getElementById('f-tier').value; F.priced = document.getElementById('f-priced').checked; document.getElementById('dir-list').innerHTML = dirList(); return; }
     if (d.task) { var t = S.tasks.filter(function (x) { return x.id === d.task; })[0]; if (t) t.done = el.checked; save(); render(); return; }
     if (d.set) { S.settings[d.set] = (d.set === 'budget' || d.set === 'guestTarget') ? num(el.value) : el.value.trim(); save(); header(); return; }
     if (d.t) {
@@ -201,6 +243,7 @@
   });
   view.addEventListener('click', function (e) {
     var el = e.target, d = el.dataset;
+    if (d.pick) { var pv = DIR[Number(d.pick)]; if (pv && !picked(pv)) { S.vendors.push({ id: uid(), type: pv.category, name: pv.name, contact: '', phone: pv.website || pv.instagram || '', cost: 0, deposit: 0, due: '', status: 'Researching', notes: pv.price || '' }); save(); el.textContent = 'On my list'; el.disabled = true; el.className = 'btn ghost'; } return; }
     if (d.add) { S[d.add].push(TABLES[d.add].blank()); save(); render(); var ins = view.querySelectorAll('tbody tr:last-child input'); if (ins[d.add === 'dayof' ? 1 : 0]) ins[0].focus(); return; }
     if (d.del) { S[d.del] = S[d.del].filter(function (x) { return x.id !== d.id; }); save(); render(); return; }
     if (el.id === 'nt-add') {
@@ -228,6 +271,8 @@
     };
     fr.readAsText(e.target.files[0]);
   });
+
+  view.addEventListener('input', function (e) { if (e.target.id === 'f-q') { F.q = e.target.value; document.getElementById('dir-list').innerHTML = dirList(); } });
 
   render();
 })();
