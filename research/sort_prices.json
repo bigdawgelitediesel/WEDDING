@@ -1,0 +1,538 @@
+{
+ "Photographer|Ardent Photography": {
+  "sort": 3600,
+  "note": ""
+ },
+ "Photographer|Ashley Kristine Photo": {
+  "sort": 3200,
+  "note": ""
+ },
+ "Photographer|Davissa Weddings (Davissa Photography)": {
+  "sort": 2200,
+  "note": ""
+ },
+ "Photographer|Dirt Road Wife Photography": {
+  "sort": 1400,
+  "note": ""
+ },
+ "Photographer|F & K Photography": {
+  "sort": 2100,
+  "note": ""
+ },
+ "Photographer|Forest Picture Company": {
+  "sort": 4900,
+  "note": ""
+ },
+ "Photographer|Hillary Shedd Photography": {
+  "sort": 8000,
+  "note": ""
+ },
+ "Photographer|Janelle Rose Photography": {
+  "sort": 4500,
+  "note": ""
+ },
+ "Photographer|K.Marlow Photography, LLC": {
+  "sort": 1500,
+  "note": ""
+ },
+ "Photographer|Kelly Miller Studios": {
+  "sort": 3000,
+  "note": ""
+ },
+ "Photographer|Leann Moments Photography": {
+  "sort": 1900,
+  "note": ""
+ },
+ "Photographer|Meghan Blanton Photography": {
+  "sort": 1800,
+  "note": ""
+ },
+ "Photographer|Micayla Murphy Photography": {
+  "sort": 950,
+  "note": ""
+ },
+ "Photographer|Moon Myerson Photography": {
+  "sort": 3200,
+  "note": ""
+ },
+ "Photographer|Nikki Wilks Photography": {
+  "sort": 1200,
+  "note": ""
+ },
+ "Photographer|PHOCO": {
+  "sort": 4000,
+  "note": ""
+ },
+ "Photographer|Photos by Diandra": {
+  "sort": 2600,
+  "note": ""
+ },
+ "Photographer|Sagefire Photography": {
+  "sort": 1900,
+  "note": ""
+ },
+ "Photographer|Savannah T Photography": {
+  "sort": 2000,
+  "note": ""
+ },
+ "Photographer|Tana Ostman Photography": {
+  "sort": 1500,
+  "note": ""
+ },
+ "Photographer|Triggers Photography LLC": {
+  "sort": 600,
+  "note": "6 hours at $100 an hour"
+ },
+ "Photographer|tyler.paige photography": {
+  "sort": 3500,
+  "note": ""
+ },
+ "Photographer|Wild Bliss Photography": {
+  "sort": 3000,
+  "note": ""
+ },
+ "Photographer|Wild Hearts Big Dreams": {
+  "sort": 3000,
+  "note": ""
+ },
+ "Photographer|Aubreyanna Photography": {
+  "sort": 1500,
+  "note": "third-party estimate"
+ },
+ "Photographer|Liz Osban Photography": {
+  "sort": 4900,
+  "note": "third-party estimate"
+ },
+ "Photographer|Megan HP Creative": {
+  "sort": 1000,
+  "note": "third-party estimate"
+ },
+ "Photographer|Momentm": {
+  "sort": 2200,
+  "note": "third-party estimate"
+ },
+ "Videographer|Ascend Media": {
+  "sort": 3000,
+  "note": "third-party estimate"
+ },
+ "Videographer|Authentic Moments Media": {
+  "sort": 1275,
+  "note": "ceremony only"
+ },
+ "Videographer|Candid Studios Photography & Videography": {
+  "sort": 1095,
+  "note": "2 hours"
+ },
+ "Videographer|Complete Weddings + Events Northern Colorado": {
+  "sort": 1895,
+  "note": ""
+ },
+ "Videographer|Films By Brooke Leigh": {
+  "sort": 5000,
+  "note": ""
+ },
+ "Videographer|Francis Sylvest": {
+  "sort": 8500,
+  "note": ""
+ },
+ "Videographer|Girard Photography & Films": {
+  "sort": 2400,
+  "note": ""
+ },
+ "Videographer|Jones Cinema": {
+  "sort": 1495,
+  "note": ""
+ },
+ "Videographer|PHOCO (Photography Collaborative)": {
+  "sort": 2400,
+  "note": ""
+ },
+ "Videographer|RFD Productions": {
+  "sort": 600,
+  "note": "ceremony only"
+ },
+ "Videographer|The Social Heirloom": {
+  "sort": 1100,
+  "note": ""
+ },
+ "Videographer|Wedding Films by Brett Rohlfing": {
+  "sort": 1495,
+  "note": ""
+ },
+ "Videographer|Wolf's Video": {
+  "sort": 1799,
+  "note": ""
+ },
+ "Videographer|Gentle Videography": {
+  "sort": 1500,
+  "note": "third-party estimate"
+ },
+ "Videographer|LeeonProductionsLLC": {
+  "sort": 1000,
+  "note": "third-party estimate"
+ },
+ "Videographer|Love Letter Film Co.": {
+  "sort": 3000,
+  "note": "third-party estimate"
+ },
+ "Videographer|MarketingByJae": {
+  "sort": 950,
+  "note": "third-party estimate"
+ },
+ "Videographer|The Creative Pursuit": {
+  "sort": 2000,
+  "note": "third-party estimate"
+ },
+ "Food truck|BIGS Meat Wagon": {
+  "sort": 1500,
+  "note": "minimum"
+ },
+ "Food truck|Corndoggies": {
+  "sort": 800,
+  "note": "weekday minimum"
+ },
+ "Food truck|Front Porch Social": {
+  "sort": 250,
+  "note": "minimum"
+ },
+ "Food truck|Mountain Crust": {
+  "sort": 3500,
+  "note": "100 guests at $35 base, before fees"
+ },
+ "Food truck|Smokin' Wheels BBQ": {
+  "sort": 1600,
+  "note": "100 guests at $16 base"
+ },
+ "Food truck|The Sweaty Moose": {
+  "sort": 1500,
+  "note": "wedding minimum"
+ },
+ "Food truck|Fat Tomato Food Truck & Catering": {
+  "sort": 1200,
+  "note": "Roaming Hunger benchmark, not this truck's quote"
+ },
+ "Food truck|The Slawpy Barn": {
+  "sort": 1500,
+  "note": "Roaming Hunger benchmark, not this truck's quote"
+ },
+ "Food truck|The Waffle Lab": {
+  "sort": 800,
+  "note": "Roaming Hunger benchmark, not this truck's quote"
+ },
+ "Food truck|Wildfire Cuisine (Wildfire Pizza + Catering)": {
+  "sort": 2000,
+  "note": "minimum"
+ },
+ "Desserts|\"B\" Sweet Cupcakes": {
+  "sort": 375,
+  "note": ""
+ },
+ "Desserts|Buttermilk Bakery (Buttermilk Bakery & Pie Shop)": {
+  "sort": 400,
+  "note": ""
+ },
+ "Desserts|Cake Works": {
+  "sort": 500,
+  "note": ""
+ },
+ "Desserts|Cookies-n-Stuff": {
+  "sort": 58,
+  "note": ""
+ },
+ "Desserts|Daddy Cakes Bakery": {
+  "sort": 500,
+  "note": ""
+ },
+ "Desserts|Front Porch Social": {
+  "sort": 800,
+  "note": ""
+ },
+ "Desserts|HG Cake Design & Macarons": {
+  "sort": 600,
+  "note": ""
+ },
+ "Desserts|Kate's Crazy Cakes": {
+  "sort": 1400,
+  "note": "100-guest wedding cake"
+ },
+ "Desserts|Killarney Cakes (A Cake Above)": {
+  "sort": 200,
+  "note": ""
+ },
+ "Desserts|Kimberly's Homemade Breads & Sweets": {
+  "sort": 250,
+  "note": ""
+ },
+ "Desserts|Love and Baking": {
+  "sort": 208,
+  "note": ""
+ },
+ "Desserts|Many Macarons": {
+  "sort": 300,
+  "note": ""
+ },
+ "Desserts|Mystic Moon Bakery (formerly The Cupcake Gypsies)": {
+  "sort": 300,
+  "note": ""
+ },
+ "Desserts|Num Nums Bakeshop": {
+  "sort": 1200,
+  "note": "dessert table, 100 guests"
+ },
+ "Desserts|Revolution Artisan Pops": {
+  "sort": 300,
+  "note": ""
+ },
+ "Desserts|RH Bakes": {
+  "sort": 400,
+  "note": ""
+ },
+ "Desserts|Shatzie's Treat Cart": {
+  "sort": 600,
+  "note": ""
+ },
+ "Desserts|Sundae Drivers": {
+  "sort": 600,
+  "note": ""
+ },
+ "Desserts|The Cake Studio FoCo": {
+  "sort": 500,
+  "note": ""
+ },
+ "Desserts|Ben & Jerry's Fort Collins (catering)": {
+  "sort": 800,
+  "note": "third-party estimate"
+ },
+ "Desserts|Mary's Mountain Cookies (Cheyenne)": {
+  "sort": 125,
+  "note": "estimate from another store of the brand"
+ },
+ "Desserts|Stacy Cakes": {
+  "sort": 300,
+  "note": "unverified"
+ },
+ "Beer burro|Black Hills Beverage Burro": {
+  "sort": 350,
+  "note": ""
+ },
+ "Beer burro|Miguel the beer donkey (Alexis von Gontard, business name not given in the source)": {
+  "sort": 400,
+  "note": ""
+ },
+ "Beer burro|Sparrow Hill Beverage Burros & Friends (The Farm at Sparrow Hill)": {
+  "sort": 1500,
+  "note": "1 hour, 2 burros"
+ },
+ "Mobile bar|Altitude Mobile Bar": {
+  "sort": 500,
+  "note": ""
+ },
+ "Mobile bar|CocktailKombi": {
+  "sort": 1100,
+  "note": ""
+ },
+ "Mobile bar|Elixir Bartending Service": {
+  "sort": 75,
+  "note": ""
+ },
+ "Mobile bar|Farmhouse Soda Bar": {
+  "sort": 600,
+  "note": "100 guests at $6"
+ },
+ "Mobile bar|Front Porch Social": {
+  "sort": 250,
+  "note": ""
+ },
+ "Mobile bar|Intoxicology Mobile Mixology": {
+  "sort": 600,
+  "note": ""
+ },
+ "Mobile bar|Kombi Keg Front Range": {
+  "sort": 1360,
+  "note": ""
+ },
+ "Mobile bar|Peak Beverage": {
+  "sort": 700,
+  "note": ""
+ },
+ "Mobile bar|Plum Tired Coffee Co.": {
+  "sort": 850,
+  "note": ""
+ },
+ "Mobile bar|Savvy Sips Mobile Bar": {
+  "sort": 600,
+  "note": ""
+ },
+ "Mobile bar|Sippin' Sassy LLC": {
+  "sort": 500,
+  "note": ""
+ },
+ "Mobile bar|The Boozy Buckaroos": {
+  "sort": 875,
+  "note": ""
+ },
+ "Mobile bar|The Portable Pour": {
+  "sort": 500,
+  "note": ""
+ },
+ "Mobile bar|Trailside Tavern Mobile Bar": {
+  "sort": 600,
+  "note": ""
+ },
+ "Mobile bar|Pull Party": {
+  "sort": 550,
+  "note": "third-party estimate"
+ },
+ "Decor|A-One Weddings & Events": {
+  "sort": 900,
+  "note": "day-of coordination"
+ },
+ "Decor|Blingle Premier Lighting": {
+  "sort": 500,
+  "note": ""
+ },
+ "Decor|Delphinium Rentals": {
+  "sort": 1199,
+  "note": ""
+ },
+ "Decor|Iron & Ivory Weddings": {
+  "sort": 595,
+  "note": "whole decor trailer"
+ },
+ "Decor|Primary Event Rentals": {
+  "sort": 40,
+  "note": "arch rental"
+ },
+ "Decor|Rita Rose Creative Event Design": {
+  "sort": 2000,
+  "note": "day-of coordination"
+ },
+ "Decor|The Life of the Party": {
+  "sort": 180,
+  "note": "12 ft balloon garland"
+ },
+ "Decor|The Perfect Touch": {
+  "sort": 200,
+  "note": "a la carte styling"
+ },
+ "Decor|Tied With A Bow Weddings": {
+  "sort": 125,
+  "note": "a la carte styling"
+ },
+ "Decor|Wallflower Rentals": {
+  "sort": 150,
+  "note": "arch, $1,500 order minimum"
+ },
+ "Decor|Balloon Art by Merry Makers": {
+  "sort": 200,
+  "note": "third-party estimate"
+ },
+ "Florist|Bloom Floral Boutique": {
+  "sort": 200,
+  "note": ""
+ },
+ "Florist|CC's Flowers": {
+  "sort": 175,
+  "note": ""
+ },
+ "Florist|Discotheque Floral": {
+  "sort": 90,
+  "note": ""
+ },
+ "Florist|K.Marlow Florals": {
+  "sort": 150,
+  "note": ""
+ },
+ "Florist|Lilac and Sage Studio": {
+  "sort": 300,
+  "note": ""
+ },
+ "Florist|Palmer Flowers": {
+  "sort": 350,
+  "note": ""
+ },
+ "Florist|Purple Tulip Design": {
+  "sort": 200,
+  "note": ""
+ },
+ "Florist|Rough Cut Flower Co.": {
+  "sort": 250,
+  "note": ""
+ },
+ "Florist|Rue & Pear Flower Co": {
+  "sort": 200,
+  "note": ""
+ },
+ "Florist|Something Borrowed Blooms (ships nationwide)": {
+  "sort": 65,
+  "note": "silk rental by mail"
+ },
+ "Florist|The Joyful Poppy": {
+  "sort": 300,
+  "note": ""
+ },
+ "Tables and chairs|All Events Tent & Party Rentals": {
+  "sort": 1,
+  "note": ""
+ },
+ "Tables and chairs|Benson Tent Rent": {
+  "sort": 2.3,
+  "note": ""
+ },
+ "Tables and chairs|Best Event Rentals": {
+  "sort": 2.75,
+  "note": ""
+ },
+ "Tables and chairs|Colorado Party Rentals": {
+  "sort": 2.5,
+  "note": ""
+ },
+ "Tables and chairs|Colorado State University Event Rentals": {
+  "sort": 3,
+  "note": ""
+ },
+ "Tables and chairs|Dan D Party Corner (Dan D Party Rental)": {
+  "sort": 1.25,
+  "note": ""
+ },
+ "Tables and chairs|Farm and Field Event Rentals (Tattered Creek)": {
+  "sort": 6,
+  "note": "cross-back chair"
+ },
+ "Tables and chairs|FLEXX Productions": {
+  "sort": 2.65,
+  "note": ""
+ },
+ "Tables and chairs|Front Range Event Rental": {
+  "sort": 2.25,
+  "note": ""
+ },
+ "Tables and chairs|Magic Party Rentals (Magic Jumpers)": {
+  "sort": 3,
+  "note": ""
+ },
+ "Tables and chairs|Primary Event Rentals": {
+  "sort": 2,
+  "note": ""
+ },
+ "Tables and chairs|Prime Rentals": {
+  "sort": 1.25,
+  "note": ""
+ },
+ "Tables and chairs|RC Special Events (RC Events)": {
+  "sort": 2.5,
+  "note": ""
+ },
+ "Tables and chairs|Reventals (Fort Collins-Loveland marketplace)": {
+  "sort": 4,
+  "note": ""
+ },
+ "Tables and chairs|Robin Event Rental": {
+  "sort": 3.25,
+  "note": ""
+ },
+ "Tables and chairs|Triple S Party Rental": {
+  "sort": 2.4,
+  "note": ""
+ }
+}

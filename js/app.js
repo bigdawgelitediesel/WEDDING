@@ -181,6 +181,8 @@
     }
     return esc(u);
   }
+  var BASIS = { 'Photographer': 'lowest wedding package', 'Videographer': 'lowest wedding package', 'Food truck': 'to start', 'Desserts': 'for about 100 servings', 'Beer burro': 'to start', 'Mobile bar': 'minimum or lowest package', 'Decor': 'lowest listed item', 'Florist': 'bridal bouquet', 'Tables and chairs': 'per basic chair' };
+  function cmpMoney(n) { return '$' + (n < 20 && n % 1 ? n.toFixed(2) : Math.round(n).toLocaleString('en-US')); }
   function hasPrice(v) { return v.price && !/^not published/i.test(v.price); }
   function picked(v) { return S.vendors.some(function (x) { return x.name === v.name; }); }
   function dirList() {
@@ -194,6 +196,7 @@
       var v = r.v, w = link(v.website, 'web'), ig = link(v.instagram, 'instagram'), tt = link(v.tiktok, 'tiktok'), ps = link(v.price_source, 'web');
       return '<div class="card vend"><div class="vh"><b>' + esc(v.name) + '</b><span class="city">' + esc(v.city) + '</span></div>' +
         '<div><span class="pill">' + esc(v.category) + '</span><span class="pill ' + (v.tier === 'indie' ? 'alt' : '') + '">' + (v.tier === 'indie' ? 'Independent' : 'Established') + '</span></div>' +
+        (v.sort != null ? '<div class="cmp">' + cmpMoney(v.sort) + ' <span>' + esc(BASIS[v.category] || '') + (v.sort_note ? ' (' + esc(v.sort_note) + ')' : '') + '</span></div>' : '<div class="cmp none">No price to rank</div>') +
         '<div class="price' + (hasPrice(v) ? '' : ' none') + '">' + esc(v.price || 'Not published') + '</div>' +
         (v.notes ? '<div class="sub">' + esc(v.notes) + '</div>' : '') +
         '<div class="links">' + (w ? '<a href="' + w + '" target="_blank" rel="noopener">Website</a>' : '') + (ig ? '<a href="' + ig + '" target="_blank" rel="noopener">Instagram</a>' : '') +
@@ -205,7 +208,7 @@
     if (!DIR.length) return '<h1>Find Vendors</h1><div class="card empty">The vendor research is still being gathered.</div>';
     var cats = ['All']; DIR.forEach(function (v) { if (cats.indexOf(v.category) < 0) cats.push(v.category); });
     var opt = function (list, cur, lab) { return list.map(function (o, i) { return '<option value="' + esc(o) + '"' + (o === cur ? ' selected' : '') + '>' + esc(lab ? lab[i] : o) + '</option>'; }).join(''); };
-    return '<h1>Find Vendors</h1><p class="lede">' + DIR.length + ' vendors from Cheyenne to Loveland. Prices are what each vendor had published when this was researched (' + esc(window.DIRECTORY_DATE || '') + '). Confirm with the vendor before you count on a number.</p>' +
+    return '<h1>Find Vendors</h1><p class="lede">' + DIR.length + ' vendors from Cheyenne to Loveland. Prices are what each vendor had published when this was researched (' + esc(window.DIRECTORY_DATE || '') + '). Confirm with the vendor before you count on a number. <b>Each category runs least expensive to most expensive.</b> The bold number on each card is what it was ranked by.</p>' +
       '<div class="addrow"><select id="f-cat">' + opt(cats, F.cat) + '</select><select id="f-tier">' + opt(['All', 'mainstream', 'indie'], F.tier, ['Established and independent', 'Established', 'Independent (Instagram, TikTok)']) + '</select>' +
       '<input id="f-q" placeholder="Search name, city, notes" value="' + esc(F.q) + '"><label class="chk"><input type="checkbox" id="f-priced"' + (F.priced ? ' checked' : '') + '> Has a price</label></div><div id="dir-list">' + dirList() + '</div>';
   };

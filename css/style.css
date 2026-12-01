@@ -72,3 +72,7 @@ td.w-s { width: 90px; } td.w-m { width: 130px; } td.w-x { width: 40px; text-alig
 .btn[disabled] { opacity: .7; cursor: default; }
 .pill.alt { background: #f5ecdc; color: #8a6a2f; }
 .chk { display: flex; align-items: center; gap: 6px; font-size: 14px; white-space: nowrap; } .chk input { width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
+.vend .cmp { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 700; line-height: 1.1; }
+.vend .cmp span { font-family: Inter, sans-serif; font-size: 12px; font-weight: 500; color: var(--muted); }
+.vend .cmp.none { font-family: Inter, sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); }
+.vend .price { font-size: 13px; font-weight: 500; }
