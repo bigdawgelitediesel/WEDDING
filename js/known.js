@@ -1,6 +1,6 @@
 // What is already known about the wedding. The site copies this into each device once per KNOWN_REV.
 // It only fills blanks: anything already typed on a device is left alone. Bump KNOWN_REV when this changes.
-window.KNOWN_REV = 6;
+window.KNOWN_REV = 7;
 window.KNOWN = {
   settings: { p1: 'Jacob', p2: 'Abby', date: '2027-07-17', venue: 'Elk Heart at Pine', city: 'Pine Bluffs, WY', budget: 20000, guestTarget: 150 },
 
@@ -48,7 +48,10 @@ window.KNOWN = {
     ['Toasts', '19:30', '19:00'],
     ['First dance, parent dances', '20:00', '19:30'],
     ['Cake cutting', '20:30', '20:00'],
-    ['Dancing', '20:45', '20:15']
+    ['Dancing', '20:45', '20:15'],
+    // Ceremony moved to 4:30 PM. Guests arrive 30 minutes before.
+    ['Ceremony', '17:00', '16:30'],
+    ['Guests start arriving', '16:30', '16:00']
   ],
   // [business, text] added to that vendor's notes and matching budget row if the text is not already there
   addNotes: [
