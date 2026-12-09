@@ -1,13 +1,13 @@
 // What is already known about the wedding. The site copies this into each device once per KNOWN_REV.
 // It only fills blanks: anything already typed on a device is left alone. Bump KNOWN_REV when this changes.
-window.KNOWN_REV = 2;
+window.KNOWN_REV = 3;
 window.KNOWN = {
   settings: { p1: 'Jacob', p2: 'Abby', date: '2027-07-17', venue: 'Elk Heart at Pine', city: 'Pine Bluffs, WY', budget: 20000, guestTarget: 150 },
 
   // [category, planned, actual, notes]
   budget: [
     ['Venue', 6800, 6800, 'Elk Heart at Pine quote for 07/17/27. Includes ceremony site, reception barn, restrooms, parking, tables, chairs and decor pieces.'],
-    ['Photography', 2000, 2000, 'Ethan Lowder, $2,000 flat. $100 non-refundable deposit goes toward the total. 7 to 8 hours, 400+ edited photos within 1.5 months.'],
+    ['Photography', 2000, 2000, 'Ethan Lowder, $2,000 flat. $100 non-refundable deposit goes toward the total. On site 2:00 PM to 10:00 PM (8 hours). 400+ edited photos within 1.5 months.'],
     ['Music', 1450, 1450, 'DJ.'],
     ['Invitations and paper', 166, 166, 'Invites.'],
     ['Catering and bar', 1500, 0, 'Planned so far is only the venue bar team, about $1,500 (estimate). Alcohol is BYO. Food is not priced yet: quote requests are drafted to pizza, taco, BBQ and other caterers.']
@@ -16,12 +16,21 @@ window.KNOWN = {
   // [type, business, contact, phone or email, cost, status, notes]
   vendors: [
     ['Venue', 'Elk Heart at Pine', '', '307-214-0088 / hello@elkheartatpine.com', 6800, 'Quoted', '6249 County Rd 211, Pine Bluffs, WY. elkheartatpine.com. 35 min from Cheyenne, 1 hr 15 min from Fort Collins. Holds 200 guests. Food trucks and outside caterers allowed if licensed and insured. BYO alcohol, served by a licensed and insured bar team, no cash bar. Everyone out and doors closed by midnight. Cobblestone Inn (40 rooms) is 3 miles away.'],
-    ['Photographer', 'Ethan Lowder', 'Ethan Lowder', '', 2000, 'Quoted', '$2,000 flat, $100 non-refundable deposit. 7 to 8 hours, at least 400 edited photos within a month and a half. Gallery link expires after 2 months, so download the photos right away.'],
+    ['Photographer', 'Ethan Lowder', 'Ethan Lowder', '', 2000, 'Quoted', '$2,000 flat, $100 non-refundable deposit. On site 2:00 PM to 10:00 PM (8 hours). At least 400 edited photos within a month and a half. Gallery link expires after 2 months, so download the photos right away.'],
     ['DJ or band', '', '', '', 1450, 'Quoted', 'DJ, $1,450.'],
     ['Bartender', 'Elk Heart preferred bar team', '', '', 1500, 'Researching', 'About $1,500 (estimate). Using a bar team that is not on the venue list adds a $750 venue fee.'],
     ['Caterer', '', '', '', 0, 'Contacted', 'Quote requests sent 12/09/26 to 80 caterers (pizza, tacos, BBQ, Italian, burgers) for about 150 guests. Replies are on the Responses tab.']
   ],
 
   // checklist items that are already done (matched by their text)
+  // [time, what, who, where] added to Day Of if no row has the same "what"
+  dayof: [
+    ['14:00', 'Photographer arrives', 'Ethan Lowder', 'Elk Heart at Pine'],
+    ['22:00', 'Photographer leaves', 'Ethan Lowder', '']
+  ],
+  // [business, text] added to that vendor's notes and matching budget row if the text is not already there
+  addNotes: [
+    ['Ethan Lowder', 'Photography', 'On site 2:00 PM to 10:00 PM.']
+  ],
   done: ['Pick a date, or two backup dates', 'Rough guest count']
 };

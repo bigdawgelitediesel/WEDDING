@@ -58,6 +58,15 @@
       if (!row) { row = { id: uid(), type: v[0], name: '', contact: '', phone: '', cost: 0, deposit: 0, due: '', status: 'Researching', notes: '' }; S.vendors.push(row); }
       row.name = v[1]; row.contact = v[2]; row.phone = v[3]; row.cost = v[4]; row.status = v[5]; row.notes = v[6];
     });
+    (K.dayof || []).forEach(function (d) {
+      if (S.dayof.some(function (x) { return x.what === d[1]; })) return;
+      S.dayof.push({ id: uid(), time: d[0], what: d[1], who: d[2], where: d[3] });
+    });
+    (K.addNotes || []).forEach(function (n) {
+      var add = function (x) { if (String(x.notes || '').indexOf('2:00 PM') < 0 && String(x.notes || '').indexOf(n[2]) < 0) x.notes = (x.notes ? x.notes + ' ' : '') + n[2]; };
+      S.vendors.forEach(function (x) { if (x.name === n[0]) add(x); });
+      S.budget.forEach(function (x) { if (x.cat === n[1]) add(x); });
+    });
     (K.done || []).forEach(function (t) { S.tasks.forEach(function (x) { if (x.text === t) x.done = true; }); });
     S.knownRev = rev;
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
