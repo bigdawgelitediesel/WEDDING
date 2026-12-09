@@ -175,7 +175,6 @@
     h += '<div class="grid">' +
       '<a class="card" href="#checklist" style="text-decoration:none;color:inherit"><div class="lab">Checklist</div><div class="big">' + s.done + ' / ' + s.total + '</div><div class="sub">tasks done</div>' + bar(s.done, s.total) + '</a>' +
       '<a class="card" href="#budget" style="text-decoration:none;color:inherit"><div class="lab">Budget</div><div class="big">' + money(Math.max(s.planned, s.actual)) + '</div><div class="sub">' + (s.budget ? 'of ' + money(s.budget) + ' &middot; ' + money(s.paid) + ' paid' : 'planned so far') + '</div>' + bar(Math.max(s.planned, s.actual), s.budget) + '</a>' +
-      '<a class="card" href="#guests" style="text-decoration:none;color:inherit"><div class="lab">Guests</div><div class="big">' + s.yes + '</div><div class="sub">yes &middot; ' + s.waiting + ' waiting &middot; ' + s.listed + ' on the list</div>' + bar(s.yes, s.listed) + '</a>' +
       '<a class="card" href="#vendors" style="text-decoration:none;color:inherit"><div class="lab">Vendors</div><div class="big">' + s.booked + ' / ' + S.vendors.length + '</div><div class="sub">booked &middot; ' + money(s.owed) + ' still owed</div>' + bar(s.booked, S.vendors.length) + '</a></div>';
     h += '<h2>Next up</h2><div class="card" style="padding:4px 0">' + (next.length ? next.map(taskRow).join('') : '<div class="empty">Every task is checked off.</div>') + '</div>';
     return h;
@@ -201,12 +200,6 @@
     var b = num(S.settings.budget);
     return '<h1>Budget</h1><p class="lede">Planned is what you expect to spend. Actual is the real quote or bill. Paid is what has left your account.</p>' +
       table('budget', foots.budget) + (b ? '<button class="btn ghost" id="fill-budget">Fill Planned from the ' + money(b) + ' total</button>' : '');
-  };
-  V.guests = function () {
-    var s = stats(), tgt = num(S.settings.guestTarget);
-    return '<h1>Guests</h1><p class="lede" id="guest-sum">' + guestSum() + '</p>' + table('guests') +
-      '<button class="btn ghost" id="gimp">Import a guest list (CSV)</button><input type="file" id="gimpf" accept=".csv,text/csv" hidden> <span class="sub">Columns: Name, Seats, Priority. Names already on the list are skipped.</span>' +
-      (tgt ? '<p class="lede" style="margin-top:12px">Guest target: ' + tgt + '. ' + (s.listed > tgt ? (s.listed - tgt) + ' over.' : (tgt - s.listed) + ' seats open.') + '</p>' : '');
   };
   function guestSum() { var s = stats(); return '<span class="pill">' + s.listed + ' on the list</span><span class="pill">' + s.yes + ' yes</span><span class="pill">' + s.no + ' no</span><span class="pill">' + s.waiting + ' waiting</span> One row per household. Seats is how many people that row brings.'; }
   V.vendors = function () { return '<h1>My Vendors</h1><p class="lede">Everyone you are paying, what they cost, and when the balance is due.</p>' + table('vendors', foots.vendors); };
