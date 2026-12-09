@@ -67,6 +67,7 @@
     });
     if (S.dayof.some(function (x) { return x.what === 'Photographer arrives, getting ready photos'; }))
       S.dayof = S.dayof.filter(function (x) { return !(x.what === 'Photographer arrives' && x.who === 'Ethan Lowder'); });
+    (K.dayofRemove || []).forEach(function (w) { S.dayof = S.dayof.filter(function (x) { return x.what !== w; }); });
     (K.addNotes || []).forEach(function (n) {
       var add = function (x) { if (String(x.notes || '').indexOf('2:00 PM') < 0 && String(x.notes || '').indexOf(n[2]) < 0) x.notes = (x.notes ? x.notes + ' ' : '') + n[2]; };
       S.vendors.forEach(function (x) { if (x.name === n[0]) add(x); });

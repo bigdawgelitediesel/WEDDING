@@ -1,6 +1,6 @@
 // What is already known about the wedding. The site copies this into each device once per KNOWN_REV.
 // It only fills blanks: anything already typed on a device is left alone. Bump KNOWN_REV when this changes.
-window.KNOWN_REV = 4;
+window.KNOWN_REV = 5;
 window.KNOWN = {
   settings: { p1: 'Jacob', p2: 'Abby', date: '2027-07-17', venue: 'Elk Heart at Pine', city: 'Pine Bluffs, WY', budget: 20000, guestTarget: 150 },
 
@@ -25,8 +25,11 @@ window.KNOWN = {
   // checklist items that are already done (matched by their text)
   // [time, what, who, where] added to Day Of if no row has the same "what"
   dayof: [
-    ['22:00', 'Photographer leaves', 'Ethan Lowder', '']
+    ['22:00', 'Photographer leaves', 'Ethan Lowder', ''],
+    ['22:15', 'We head out, between 10:00 and 10:30 PM (no send off)', 'Jacob and Abby', '']
   ],
+  // Day Of rows to take off (no send off wanted)
+  dayofRemove: ['Send off'],
   // [what, template time, new time] moves a Day Of row only if it still has the template time
   // Ceremony is at 5:00 PM and the photographer is there 2:00 PM to 10:00 PM. The rest is the template moved an hour later.
   dayofTimes: [
