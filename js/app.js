@@ -62,6 +62,11 @@
       if (S.dayof.some(function (x) { return x.what === d[1]; })) return;
       S.dayof.push({ id: uid(), time: d[0], what: d[1], who: d[2], where: d[3] });
     });
+    (K.dayofTimes || []).forEach(function (d) {
+      S.dayof.forEach(function (x) { if (x.what === d[0] && x.time === d[1]) x.time = d[2]; });
+    });
+    if (S.dayof.some(function (x) { return x.what === 'Photographer arrives, getting ready photos'; }))
+      S.dayof = S.dayof.filter(function (x) { return !(x.what === 'Photographer arrives' && x.who === 'Ethan Lowder'); });
     (K.addNotes || []).forEach(function (n) {
       var add = function (x) { if (String(x.notes || '').indexOf('2:00 PM') < 0 && String(x.notes || '').indexOf(n[2]) < 0) x.notes = (x.notes ? x.notes + ' ' : '') + n[2]; };
       S.vendors.forEach(function (x) { if (x.name === n[0]) add(x); });

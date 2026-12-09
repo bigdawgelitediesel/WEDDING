@@ -1,6 +1,6 @@
 // What is already known about the wedding. The site copies this into each device once per KNOWN_REV.
 // It only fills blanks: anything already typed on a device is left alone. Bump KNOWN_REV when this changes.
-window.KNOWN_REV = 3;
+window.KNOWN_REV = 4;
 window.KNOWN = {
   settings: { p1: 'Jacob', p2: 'Abby', date: '2027-07-17', venue: 'Elk Heart at Pine', city: 'Pine Bluffs, WY', budget: 20000, guestTarget: 150 },
 
@@ -25,8 +25,21 @@ window.KNOWN = {
   // checklist items that are already done (matched by their text)
   // [time, what, who, where] added to Day Of if no row has the same "what"
   dayof: [
-    ['14:00', 'Photographer arrives', 'Ethan Lowder', 'Elk Heart at Pine'],
     ['22:00', 'Photographer leaves', 'Ethan Lowder', '']
+  ],
+  // [what, template time, new time] moves a Day Of row only if it still has the template time
+  // Ceremony is at 5:00 PM and the photographer is there 2:00 PM to 10:00 PM. The rest is the template moved an hour later.
+  dayofTimes: [
+    ['Photographer arrives, getting ready photos', '13:00', '14:00'],
+    ['Guests start arriving', '15:30', '16:30'],
+    ['Ceremony', '16:00', '17:00'],
+    ['Cocktail hour', '16:30', '17:30'],
+    ['Grand entrance and dinner', '17:30', '18:30'],
+    ['Toasts', '18:30', '19:30'],
+    ['First dance, parent dances', '19:00', '20:00'],
+    ['Cake cutting', '19:30', '20:30'],
+    ['Dancing', '19:45', '20:45'],
+    ['Send off', '22:00', '23:00']
   ],
   // [business, text] added to that vendor's notes and matching budget row if the text is not already there
   addNotes: [
