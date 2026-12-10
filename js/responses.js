@@ -4,6 +4,11 @@
 window.RESPONSES_DATE = 'Dec 10, 2026';
 window.RESPONSES_NOTE = 'No replies yet.';
 window.RESPONSES = [
+  { name: 'La Barata Taqueria', city: 'Cheyenne, WY', food: 'Taco truck (tacos, birria, elote)', available: 'Quoted over Facebook', total: 1650, basis: 'their Facebook quote; what it covers is not confirmed yet',
+    price: '$1,650, about $11 per guest for 150. Truck menu: tacos from $3, quesibirria $4, elote in a cup $5.',
+    fees: 'Not known yet: tax, tip, travel, and whether sides, drinks or plates are in the price.',
+    notes: 'Family run taco truck with a small Mexican market, S Greeley Hwy in Cheyenne. About 4.6 of 5 on Google from 98 ratings. Their site does not mention catering, so ask how many tacos per guest, how long they serve, deposit, and licence and insurance for the venue.',
+    replied: 'Dec 10, 2026' },
   { name: 'Ranch Eats', city: 'Cheyenne, WY', food: 'Taco buffet', available: 'Available (last opening that day)', total: 4318.63, basis: 'total for 150 guests, tax and tip included',
     price: '$19.25 per person ($2,887.50). Fiesta Buffet: chicken and beef taco meat, rice, refried beans, southwest salad, sauteed veggies, tortillas, toppings, chips and pico, churros, flavored water and lemonade. Steak is $2.79 more per person.',
     fees: 'Labor $650 (travel, setup, tear down, running the buffet). Staff gratuity 18% = $636.75. Tax 5% = $144.38.',
