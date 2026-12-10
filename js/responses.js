@@ -1,7 +1,7 @@
 // Vendors that have written back. Highlights only, never the whole message.
 // Each entry: { name, city, food, available, total, basis, price, fees, notes, replied }
 //   total = one number to sort by (dollars for about 150 guests), or null if they gave no total.
-window.RESPONSES_DATE = 'Dec 9, 2026';
+window.RESPONSES_DATE = 'Dec 10, 2026';
 window.RESPONSES_NOTE = 'No replies yet.';
 window.RESPONSES = [
   { name: 'Ranch Eats', city: 'Cheyenne, WY', food: 'Taco buffet', available: 'Available (last opening that day)', total: 4318.63, basis: 'total for 150 guests, tax and tip included',
@@ -61,5 +61,40 @@ window.RESPONSES = [
   { name: "Racca's Pizzeria Napoletana", city: 'Casper, WY', food: 'Pizza', available: 'Not available', total: null,
     price: 'Declined.',
     notes: 'They do not have a mobile oven, so they cannot cater off site.',
-    replied: 'Dec 9, 2026' }
+    replied: 'Dec 9, 2026' },
+  { name: "Mr. Jim's Pizza", city: 'Colorado (has a Laramie County off site catering license)', food: 'Pizza, wings, salads', available: 'Available, will travel', total: 2867.29, basis: 'their rough total for 150 guests, tip and travel included',
+    price: 'About $17.41 per person ($2,611 food). Based on 3 slices each: 56 large pizzas (one topping $17, signature $21), 25 orders of 24 wings ($30 each), 22 catering salads ($25 each), 15 Jim Stix ($17 each). No drinks in this number; they can add 2 liters.',
+    fees: 'Gratuity 8% = $208.88. Travel $20 to $30.',
+    notes: 'Regular oven pizza, not wood-fired. No deposit; card payment the day before. They can drop off and leave, or keep someone on site. Heated bags plug into a wall outlet, and they can bring a fridge for salads. They asked what time dinner is and which pizzas we want.',
+    replied: 'Dec 10, 2026' },
+  { name: 'Front Porch Social', city: 'Johnstown, CO', food: 'Charcuterie cart (cocktail time only)', available: 'Available, will travel', total: 3000, basis: 'cocktail time only, 150 guests, before tax and card fees',
+    price: '$19 per guest ($2,850), bottomless from 5:00 to 5:45 PM. An attendant builds each cup to order: cheeses, cured meats, fruit, mini peppers, pickles, nuts, dried apricots, caramels, crackers.',
+    fees: 'Travel $150. Setup, service, breakdown and attendant included. Tax and credit card fees are extra.',
+    notes: 'Not dinner. 50% deposit holds the date, refundable or movable until 21 days before; balance due 7 days before. Needs only a small space, no power. Licensed and insured in Colorado and will get the Wyoming temporary food license. Will send a formal quote if we say so.',
+    replied: 'Dec 9, 2026' },
+  { name: "Chuey Fu's", city: 'Denver, CO', food: 'Taco truck (tacos, burritos, rice bowls)', available: 'Available, will travel', total: 5841, basis: 'my estimate for 150 guests with tax, tip and about 4 hours of travel',
+    price: '$25 per person ($3,750). Each guest picks one entree (Korean beef, ancho chili chicken, char shu pork, or corn and black bean) and one side (sweet potato fries, fried plantains, or caramel churros). Chips, guacamole and salsa are $4 more per person.',
+    fees: 'Tax 9.1% = about $341. Gratuity 20% = $750. Travel $250 per hour plus any housing cost; they did not say how many hours, so the $1,000 here is my guess.',
+    notes: '50% deposit up front, balance due the day of. Truck is 8 by 20 feet, carries its own water, and can plug in or run on battery.',
+    replied: 'Dec 9, 2026' },
+  { name: 'Pellegrini Cucina Italiana', city: 'Colorado', food: 'Italian', available: 'Not available', total: null,
+    price: 'Declined.',
+    notes: 'Too far. Food would sit three hours or more between cooking and serving. They suggested a local caterer.',
+    replied: 'Dec 10, 2026' },
+  { name: 'Wildfire Cuisine', city: 'Fort Collins area, CO', food: 'Wood-fired pizza', available: 'Not available', total: null,
+    price: 'Declined.',
+    notes: 'Already booked July 17, 2027.',
+    replied: 'Dec 9, 2026' },
+  { name: 'Summit Tacos', city: 'Longmont, CO', food: 'Tacos', available: 'Not available', total: null,
+    price: 'Declined.',
+    notes: 'Not licensed in Wyoming.',
+    replied: 'Dec 10, 2026' },
+  { name: '307 Pizza', city: 'Cody, WY', food: 'Wood-fired pizza', available: 'Not available', total: null,
+    price: 'Declined.',
+    notes: 'Booked that day for a wedding in Red Lodge.',
+    replied: 'Dec 10, 2026' },
+  { name: 'Rocky Mountain Slices', city: 'Denver, CO', food: 'Pizza', available: 'Not available', total: null,
+    price: 'Declined.',
+    notes: 'Not licensed in Wyoming.',
+    replied: 'Dec 10, 2026' }
 ];
