@@ -1,7 +1,7 @@
 // Vendors that have written back. Highlights only, never the whole message.
 // Each entry: { name, city, food, available, total, basis, price, fees, notes, replied }
 //   total = one number to sort by (dollars for about 150 guests), or null if they gave no total.
-window.RESPONSES_DATE = 'Dec 10, 2026';
+window.RESPONSES_DATE = 'Dec 11, 2026';
 window.RESPONSES_NOTE = 'No replies yet.';
 window.RESPONSES = [
   { name: 'La Barata Taqueria', city: 'Cheyenne, WY', food: 'Taco truck (tacos, birria, elote)', available: 'Quoted over Facebook', total: 1650, basis: 'their Facebook quote; what it covers is not confirmed yet',
@@ -101,5 +101,38 @@ window.RESPONSES = [
   { name: 'Rocky Mountain Slices', city: 'Denver, CO', food: 'Pizza', available: 'Not available', total: null,
     price: 'Declined.',
     notes: 'Not licensed in Wyoming.',
+    replied: 'Dec 10, 2026' },
+  { name: 'Pala Nero Pizza', city: 'Northern Colorado', food: 'Pizza', available: 'Available, will travel (no price yet)', total: null,
+    price: 'No number yet. They want us to pick a package from palanero.com, then they will send a full estimate with food, travel and service fee, tax and gratuity.',
+    fees: 'A travel and service fee applies because Pine Bluffs is outside their area. Amount not given.',
+    notes: 'Licensed and insured, and they say Pine Bluffs is no problem. They asked what time dinner is and how we found them. They are holding 2026 prices for 2027 dates booked with a 50% deposit before the end of December; balance due the day of. They need one standard 110V outlet and carry their own water.',
+    replied: 'Dec 10, 2026' },
+  { name: 'Grace & Graze', city: 'Northern Colorado', food: 'Grazing table (cocktail time only)', available: 'Checking Wyoming licensing (no price yet)', total: null,
+    price: 'No number yet. They will send a full estimate.',
+    notes: 'They are asking the local health department what an out of state vendor needs before they quote.',
+    replied: 'Dec 10, 2026' },
+  { name: 'Pizzeria Rustica', city: 'Colorado Springs, CO', food: 'Wood-fired pizza', available: 'Not available', total: null,
+    price: 'Declined.',
+    notes: 'Cannot do an event this size at this distance.',
+    replied: 'Dec 10, 2026' },
+  { name: 'Jubilations Catering', city: 'Colorado', food: 'Buffet catering', available: 'Not available', total: null,
+    price: 'Declined.',
+    notes: 'Outside their service range.',
+    replied: 'Dec 10, 2026' },
+  { name: "Sam & Louie's", city: 'Scottsbluff, NE', food: 'Pizza', available: 'Not available', total: null,
+    price: 'Declined.',
+    notes: 'Too far for them to travel and still make good pizza.',
+    replied: 'Dec 10, 2026' },
+  { name: "Chano's Village (Corona Village)", city: 'Laramie, WY', food: 'Mexican', available: 'Not available', total: null,
+    price: 'Declined.',
+    notes: 'They do not cater outside their restaurant.',
+    replied: 'Dec 10, 2026' },
+  { name: 'Georgia Boys BBQ', city: 'Longmont, CO', food: 'BBQ', available: 'Not available', total: null,
+    price: 'Declined.',
+    notes: 'Outside their service zone.',
+    replied: 'Dec 10, 2026' },
+  { name: 'Laudisio Mobile', city: 'Colorado', food: 'Wood-fired pizza', available: 'Not available', total: null,
+    price: 'Declined.',
+    notes: 'Outside their service area.',
     replied: 'Dec 10, 2026' }
 ];
