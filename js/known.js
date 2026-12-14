@@ -1,6 +1,6 @@
 // What is already known about the wedding. The site copies this into each device once per KNOWN_REV.
 // It only fills blanks: anything already typed on a device is left alone. Bump KNOWN_REV when this changes.
-window.KNOWN_REV = 10;
+window.KNOWN_REV = 11;
 window.KNOWN = {
   settings: { p1: 'Jacob', p2: 'Abby', date: '2027-07-17', venue: 'Elk Heart at Pine', city: 'Pine Bluffs, WY', budget: 20000, guestTarget: 150 },
 
@@ -17,7 +17,7 @@ window.KNOWN = {
     ['Invitations and paper', 166, 166, 'Invites.'],
     ['Catering and bar', 2000, 2000, 'Catering, $2,000 total. Cocktail time is included.'],
     ['Beer steer', 550, 550, 'Highland cow that carries beer in its saddle for guests, $550.'],
-    ['Bar team', 1500, 0, 'Venue bar team, about $1,500 (estimate). Alcohol is BYO.'],
+    ['Bar team', 1740, 0, 'The I Do Bar Cart. Planning for the higher package, $1,740 with tip. The middle one is $1,495. $500 down holds the date. Alcohol is BYO.'],
     ['Flowers and decor', 1500, 0, 'Flowers, about $1,500. No exact price yet.']
   ],
 
@@ -26,7 +26,7 @@ window.KNOWN = {
     ['Venue', 'Elk Heart at Pine', '', '307-214-0088 / hello@elkheartatpine.com', 6800, 'Quoted', '6249 County Rd 211, Pine Bluffs, WY. elkheartatpine.com. 35 min from Cheyenne, 1 hr 15 min from Fort Collins. Holds 200 guests. Food trucks and outside caterers allowed if licensed and insured. BYO alcohol, served by a licensed and insured bar team, no cash bar. Everyone out and doors closed by midnight. Cobblestone Inn (40 rooms) is 3 miles away.'],
     ['Photographer', 'Ethan Lowder', 'Ethan Lowder', '', 2000, 'Quoted', '$2,000 flat, $100 non-refundable deposit. On site 2:00 PM to 10:00 PM (8 hours). At least 400 edited photos within a month and a half. Gallery link expires after 2 months, so download the photos right away.'],
     ['DJ or band', '', '', '', 1450, 'Quoted', 'DJ, $1,450.'],
-    ['Bartender', 'Elk Heart preferred bar team', '', '', 1500, 'Researching', 'About $1,500 (estimate). Using a bar team that is not on the venue list adds a $750 venue fee.'],
+    ['Bartender', 'Elk Heart preferred bar team', '', '', 1740, 'Researching', 'The I Do Bar Cart (Ali Meis), the venue preferred bar. Choosing between The Proposal, $1,495, and The Ceremony, $1,740. Booking them waives the $750 outside bar fee.'],
     ['Caterer', '', '', '', 2000, 'Booked', 'Catering, $2,000 total. Cocktail time is included.'],
     ['Florist', '', '', '', 1500, 'Booked', 'About $1,500. No exact price yet.']
   ],
@@ -37,7 +37,13 @@ window.KNOWN = {
       to: { est: 2000, actual: 2000, notes: 'Catering, $2,000 total. Cocktail time is included.' } },
     { t: 'vendors', where: { type: 'Caterer', name: '' },
       from: { cost: 0, status: 'Contacted', notes: 'Quote requests sent 12/09/26 to 80 caterers (pizza, tacos, BBQ, Italian, burgers) for about 150 guests. Replies are on the Responses tab.' },
-      to: { cost: 2000, status: 'Booked', notes: 'Catering, $2,000 total. Cocktail time is included.' } }
+      to: { cost: 2000, status: 'Booked', notes: 'Catering, $2,000 total. Cocktail time is included.' } },
+    { t: 'budget', where: { cat: 'Bar team' },
+      from: { est: 1500, notes: 'Venue bar team, about $1,500 (estimate). Alcohol is BYO.' },
+      to: { est: 1740, notes: 'The I Do Bar Cart. Planning for the higher package, $1,740 with tip. The middle one is $1,495. $500 down holds the date. Alcohol is BYO.' } },
+    { t: 'vendors', where: { type: 'Bartender', name: 'Elk Heart preferred bar team' },
+      from: { cost: 1500, notes: 'About $1,500 (estimate). Using a bar team that is not on the venue list adds a $750 venue fee.' },
+      to: { cost: 1740, notes: 'The I Do Bar Cart (Ali Meis), the venue preferred bar. Choosing between The Proposal, $1,495, and The Ceremony, $1,740. Booking them waives the $750 outside bar fee.' } }
   ],
 
   // checklist items that are already done (matched by their text)
