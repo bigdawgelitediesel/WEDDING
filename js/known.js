@@ -34,6 +34,7 @@ window.KNOWN = {
   jake: [
     ['Liquid Death water', 280, 'Two cans for each of 150 guests, about 300 cans. $250 to $280 at store prices.'],
     ['All alcohol: beer, wine and liquor', 2000, 'Beer, seltzers, wine and a good mix of the basic liquors for 150 guests. A heavy list prices out near $1,700, so $2,000 leaves room. Includes the beer for the beer steer. The bar cart gives a shopping list once it is booked.'],
+    ['Jake\'s suit and clothing', 0, 'Suit, shirt, boots, hat and anything else Jake wears. No price yet.'],
     ['Bar team, the part over $1,500', 390, 'The I Do Bar Cart higher package ($1,740) plus an extra bar helper ($150) is $1,890. The main budget pays $1,500. With the middle package this drops to about $145.']
   ],
   // Changes to numbers this file set earlier. A field changes only if it still holds the old value, so anything typed on a device stays.

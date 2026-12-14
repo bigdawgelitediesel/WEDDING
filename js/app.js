@@ -218,7 +218,7 @@
     var tot = J.reduce(function (a, r) { return a + num(r[1]); }, 0);
     return '<h2>Jake\'s Budget</h2><p class="lede">Things Jake is paying for himself. These are not part of the main budget above.</p><div class="dir">' +
       J.map(function (r) {
-        return '<div class="card vend"><div class="vh"><b>' + esc(r[0]) + '</b></div><div class="price">About ' + money(r[1]) + '</div>' +
+        return '<div class="card vend"><div class="vh"><b>' + esc(r[0]) + '</b></div><div class="price' + (num(r[1]) ? '">About ' + money(r[1]) : ' none">Not priced yet') + '</div>' +
           (r[2] ? '<div class="sub">' + esc(r[2]) + '</div>' : '') + '</div>';
       }).join('') + '</div><p><b>Jake\'s total so far: about ' + money(tot) + '</b></p>';
   }
