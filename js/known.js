@@ -1,6 +1,6 @@
 // What is already known about the wedding. The site copies this into each device once per KNOWN_REV.
 // It only fills blanks: anything already typed on a device is left alone. Bump KNOWN_REV when this changes.
-window.KNOWN_REV = 12;
+window.KNOWN_REV = 13;
 window.KNOWN = {
   settings: { p1: 'Jacob', p2: 'Abby', date: '2027-07-17', venue: 'Elk Heart at Pine', city: 'Pine Bluffs, WY', budget: 20000, guestTarget: 150 },
 
@@ -17,7 +17,7 @@ window.KNOWN = {
     ['Invitations and paper', 166, 166, 'Invites.'],
     ['Catering and bar', 2000, 2000, 'Catering, $2,000 total. Cocktail time is included.'],
     ['Beer steer', 550, 550, 'Highland cow that carries beer in its saddle for guests, $550.'],
-    ['Bar team', 1890, 0, 'The I Do Bar Cart. Planning for the higher package, $1,740 with tip, plus $150 for an extra bar helper. The middle package is $1,495. $500 down holds the date. Alcohol is BYO.'],
+    ['Bar team', 1500, 0, 'The I Do Bar Cart. This budget pays $1,500 of the bar team. Anything above that, about $390 with the higher package and an extra bar helper, Jacob will provide. $500 down holds the date. Alcohol is BYO.'],
     ['Flowers and decor', 1500, 0, 'Flowers, about $1,500. No exact price yet.']
   ],
 
@@ -47,6 +47,9 @@ window.KNOWN = {
     { t: 'budget', where: { cat: 'Bar team' },
       from: { est: 1740, notes: 'The I Do Bar Cart. Planning for the higher package, $1,740 with tip. The middle one is $1,495. $500 down holds the date. Alcohol is BYO.' },
       to: { est: 1890, notes: 'The I Do Bar Cart. Planning for the higher package, $1,740 with tip, plus $150 for an extra bar helper. The middle package is $1,495. $500 down holds the date. Alcohol is BYO.' } },
+    { t: 'budget', where: { cat: 'Bar team' },
+      from: { est: 1890, notes: 'The I Do Bar Cart. Planning for the higher package, $1,740 with tip, plus $150 for an extra bar helper. The middle package is $1,495. $500 down holds the date. Alcohol is BYO.' },
+      to: { est: 1500, notes: 'The I Do Bar Cart. This budget pays $1,500 of the bar team. Anything above that, about $390 with the higher package and an extra bar helper, Jacob will provide. $500 down holds the date. Alcohol is BYO.' } },
     { t: 'vendors', where: { type: 'Bartender', name: 'Elk Heart preferred bar team' },
       from: { cost: 1740, notes: 'The I Do Bar Cart (Ali Meis), the venue preferred bar. Choosing between The Proposal, $1,495, and The Ceremony, $1,740. Booking them waives the $750 outside bar fee.' },
       to: { cost: 1890, notes: 'The I Do Bar Cart (Ali Meis), the venue preferred bar. Choosing between The Proposal, $1,495, and The Ceremony, $1,740. Plus $150 for an extra bar helper. Booking them waives the $750 outside bar fee.' } }
