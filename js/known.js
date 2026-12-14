@@ -1,6 +1,6 @@
 // What is already known about the wedding. The site copies this into each device once per KNOWN_REV.
 // It only fills blanks: anything already typed on a device is left alone. Bump KNOWN_REV when this changes.
-window.KNOWN_REV = 14;
+window.KNOWN_REV = 15;
 window.KNOWN = {
   settings: { p1: 'Jacob', p2: 'Abby', date: '2027-07-17', venue: 'Elk Heart at Pine', city: 'Pine Bluffs, WY', budget: 20000, guestTarget: 150 },
 
@@ -94,11 +94,17 @@ window.KNOWN = {
     ['Ceremony', '17:00', '16:30'],
     ['Guests start arriving', '16:30', '16:00'],
     // Cocktail time runs 5:00 to 5:45 PM.
-    ['Cocktail hour', '17:30', '17:00']
+    ['Cocktail hour', '17:30', '17:00'],
+    // Ceremony is at 5:00 PM (Jake, Dec 14). Guests arrive at 4:30. Cocktail time runs 5:30 to 6:00 PM. Dinner stays at 6:00.
+    ['Ceremony', '16:30', '17:00'],
+    ['Guests start arriving', '16:00', '16:30'],
+    ['Cocktail hour', '17:00', '17:30'],
+    ['Cocktail time, 5:00 to 5:45 PM', '17:00', '17:30']
   ],
   // [old label, new label] renames a Day Of row, applied after the time moves
   dayofRename: [
-    ['Cocktail hour', 'Cocktail time, 5:00 to 5:45 PM']
+    ['Cocktail hour', 'Cocktail time, 5:00 to 5:45 PM'],
+    ['Cocktail time, 5:00 to 5:45 PM', 'Cocktail time, 5:30 to 6:00 PM']
   ],
   // [business, text] added to that vendor's notes and matching budget row if the text is not already there
   addNotes: [
