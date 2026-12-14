@@ -1,6 +1,6 @@
 // What is already known about the wedding. The site copies this into each device once per KNOWN_REV.
 // It only fills blanks: anything already typed on a device is left alone. Bump KNOWN_REV when this changes.
-window.KNOWN_REV = 13;
+window.KNOWN_REV = 14;
 window.KNOWN = {
   settings: { p1: 'Jacob', p2: 'Abby', date: '2027-07-17', venue: 'Elk Heart at Pine', city: 'Pine Bluffs, WY', budget: 20000, guestTarget: 150 },
 
@@ -18,7 +18,8 @@ window.KNOWN = {
     ['Catering and bar', 2000, 2000, 'Catering, $2,000 total. Cocktail time is included.'],
     ['Beer steer', 550, 550, 'Highland cow that carries beer in its saddle for guests, $550.'],
     ['Bar team', 1500, 0, 'The I Do Bar Cart. This budget pays $1,500 of the bar team. Anything above that, about $390 with the higher package and an extra bar helper, Jacob will provide. $500 down holds the date. Alcohol is BYO.'],
-    ['Flowers and decor', 1500, 0, 'Flowers, about $1,500. No exact price yet.']
+    ['Flowers and decor', 1500, 0, 'Flowers, about $1,500. No exact price yet.'],
+    ['Dress and alterations', 2000, 0, 'Abby\'s wedding dress, planned at $2,000.']
   ],
 
   // [type, business, contact, phone or email, cost, status, notes]
