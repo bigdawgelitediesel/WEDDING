@@ -1,8 +1,13 @@
 // What is already known about the wedding. The site copies this into each device once per KNOWN_REV.
 // It only fills blanks: anything already typed on a device is left alone. Bump KNOWN_REV when this changes.
-window.KNOWN_REV = 9;
+window.KNOWN_REV = 10;
 window.KNOWN = {
   settings: { p1: 'Jacob', p2: 'Abby', date: '2027-07-17', venue: 'Elk Heart at Pine', city: 'Pine Bluffs, WY', budget: 20000, guestTarget: 150 },
+
+  // [old category, new category, old notes, new notes] renames a budget row before the fill below
+  budgetRename: [
+    ['Beef steer', 'Beer steer', 'Steer, $550.', 'Highland cow that carries beer in its saddle for guests, $550.']
+  ],
 
   // [category, planned, actual, notes]
   budget: [
@@ -11,7 +16,7 @@ window.KNOWN = {
     ['Music', 1450, 1450, 'DJ.'],
     ['Invitations and paper', 166, 166, 'Invites.'],
     ['Catering and bar', 2000, 2000, 'Catering, $2,000 total. Cocktail time is included.'],
-    ['Beef steer', 550, 550, 'Steer, $550.'],
+    ['Beer steer', 550, 550, 'Highland cow that carries beer in its saddle for guests, $550.'],
     ['Bar team', 1500, 0, 'Venue bar team, about $1,500 (estimate). Alcohol is BYO.'],
     ['Flowers and decor', 1500, 0, 'Flowers, about $1,500. No exact price yet.']
   ],

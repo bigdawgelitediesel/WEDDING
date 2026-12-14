@@ -42,6 +42,9 @@
     var K = window.KNOWN, rev = window.KNOWN_REV || 0;
     if (!K || S.knownRev === rev) return;
     Object.keys(K.settings || {}).forEach(function (k) { if (!S.settings[k]) S.settings[k] = K.settings[k]; });
+    (K.budgetRename || []).forEach(function (r) {
+      S.budget.forEach(function (x) { if (x.cat === r[0]) { x.cat = r[1]; if ((x.notes || '') === r[2]) x.notes = r[3]; } });
+    });
     (K.budget || []).forEach(function (b) {
       var row = S.budget.filter(function (r) { return r.cat === b[0]; })[0];
       if (!row) { row = { id: uid(), cat: b[0], pct: 0, est: 0, actual: 0, paid: 0, notes: '' }; S.budget.push(row); }
