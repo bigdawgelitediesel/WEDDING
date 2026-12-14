@@ -30,6 +30,11 @@ window.KNOWN = {
     ['Caterer', '', '', '', 2000, 'Booked', 'Catering, $2,000 total. Cocktail time is included.'],
     ['Florist', '', '', '', 1500, 'Booked', 'About $1,500. No exact price yet.']
   ],
+  // Jake's budget: [item, about how much, note]. Shown under the main budget, never added to it.
+  jake: [
+    ['Liquid Death water', 280, 'Two cans for each of 150 guests, about 300 cans. $250 to $280 at store prices.'],
+    ['Bar team, the part over $1,500', 390, 'The I Do Bar Cart higher package ($1,740) plus an extra bar helper ($150) is $1,890. The main budget pays $1,500. With the middle package this drops to about $145.']
+  ],
   // Changes to numbers this file set earlier. A field changes only if it still holds the old value, so anything typed on a device stays.
   updates: [
     { t: 'budget', where: { cat: 'Catering and bar' },

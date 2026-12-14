@@ -210,8 +210,18 @@
   V.budget = function () {
     var b = num(S.settings.budget);
     return '<h1>Budget</h1><p class="lede">Planned is what you expect to spend. Actual is the real quote or bill. Paid is what has left your account.</p>' +
-      table('budget', foots.budget) + (b ? '<button class="btn ghost" id="fill-budget">Fill Planned from the ' + money(b) + ' total</button>' : '');
+      table('budget', foots.budget) + (b ? '<button class="btn ghost" id="fill-budget">Fill Planned from the ' + money(b) + ' total</button>' : '') + jakeBudget();
   };
+  // Jake's budget (js/known.js, read only): things Jake pays for himself, outside the main budget.
+  function jakeBudget() {
+    var J = (window.KNOWN && window.KNOWN.jake) || []; if (!J.length) return '';
+    var tot = J.reduce(function (a, r) { return a + num(r[1]); }, 0);
+    return '<h2>Jake\'s Budget</h2><p class="lede">Things Jake is paying for himself. These are not part of the main budget above.</p><div class="dir">' +
+      J.map(function (r) {
+        return '<div class="card vend"><div class="vh"><b>' + esc(r[0]) + '</b></div><div class="price">About ' + money(r[1]) + '</div>' +
+          (r[2] ? '<div class="sub">' + esc(r[2]) + '</div>' : '') + '</div>';
+      }).join('') + '</div><p><b>Jake\'s total so far: about ' + money(tot) + '</b></p>';
+  }
   function guestSum() { var s = stats(); return '<span class="pill">' + s.listed + ' on the list</span><span class="pill">' + s.yes + ' yes</span><span class="pill">' + s.no + ' no</span><span class="pill">' + s.waiting + ' waiting</span> One row per household. Seats is how many people that row brings.'; }
   V.vendors = function () { return '<h1>My Vendors</h1><p class="lede">Everyone you are paying, what they cost, and when the balance is due.</p>' + table('vendors', foots.vendors); };
   V.dayof = function () { return '<h1>Day Of</h1><p class="lede">The run of the day. The times are a starting template, change them to fit. Print this page for the wedding party and vendors.</p>' + table('dayof') + '<button class="btn ghost" onclick="window.print()">Print</button>'; };
