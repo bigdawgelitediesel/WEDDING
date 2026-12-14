@@ -76,3 +76,6 @@ td.w-s { width: 90px; } td.w-m { width: 130px; } td.w-x { width: 40px; text-alig
 .vend .cmp span { font-family: Inter, sans-serif; font-size: 12px; font-weight: 500; color: var(--muted); }
 .vend .cmp.none { font-family: Inter, sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); }
 .vend .price { font-size: 13px; font-weight: 500; }
+
+.vend .addr { font-size: 14px; line-height: 1.4; }
+.invbox { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }

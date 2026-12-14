@@ -246,6 +246,28 @@
     }).join('') + '</div>';
   };
 
+  // ---------- invite mail list (js/invites.js) ----------
+  var INV = window.INVITES || [];
+  V.invites = function () {
+    var h = '<h1>Invite Mail List</h1>';
+    if (!INV.length) return h + '<div class="card empty">No companies listed yet.</div>';
+    var m = S.invMailed || {};
+    var done = INV.filter(function (r) { return m[r[0]]; }).length;
+    h += '<p class="lede">' + INV.length + ' companies and well-known names to mail a paper invite to. Some mail back a card, coupons, or a small gift. Most will not answer, so treat anything that comes back as a bonus. ' +
+      '<b id="inv-count">' + done + ' of ' + INV.length + ' mailed.</b> Tick the box when one goes in the mail.' +
+      (window.INVITES_DATE ? ' Addresses checked ' + esc(window.INVITES_DATE) + '.' : '') + '</p>';
+    var groups = [], seen = {};
+    INV.forEach(function (r) { if (!seen[r[2]]) { seen[r[2]] = []; groups.push(r[2]); } seen[r[2]].push(r); });
+    return h + groups.map(function (g) {
+      return '<h2>' + esc(g) + ' (' + seen[g].length + ')</h2><div class="dir">' + seen[g].map(function (r) {
+        return '<div class="card vend"><div class="vh"><b>' + esc(r[0]) + '</b>' +
+          '<input type="checkbox" class="invbox" data-inv="' + esc(r[0]) + '"' + (m[r[0]] ? ' checked' : '') + ' aria-label="Mailed"></div>' +
+          '<div class="addr">' + esc(r[1]) + '</div>' +
+          (r[3] ? '<div class="sub">' + esc(r[3]) + '</div>' : '') + '</div>';
+      }).join('') + '</div>';
+    }).join('');
+  };
+
   // ---------- render ----------
   var view = document.getElementById('view');
   function route() { var r = location.hash.replace('#', ''); return V[r] ? r : 'home'; }
@@ -264,6 +286,7 @@
   // ---------- events ----------
   view.addEventListener('change', function (e) {
     var el = e.target, d = el.dataset;
+    if (d.inv) { S.invMailed = S.invMailed || {}; if (el.checked) S.invMailed[d.inv] = 1; else delete S.invMailed[d.inv]; save(); var ic = document.getElementById('inv-count'); if (ic) ic.textContent = Object.keys(S.invMailed).filter(function (k) { return INV.some(function (r) { return r[0] === k; }); }).length + ' of ' + INV.length + ' mailed.'; return; }
     if (d.task) { var t = S.tasks.filter(function (x) { return x.id === d.task; })[0]; if (t) t.done = el.checked; save(); render(); return; }
     if (d.set) { S.settings[d.set] = (d.set === 'budget' || d.set === 'guestTarget') ? num(el.value) : el.value.trim(); save(); header(); return; }
     if (d.t) {
