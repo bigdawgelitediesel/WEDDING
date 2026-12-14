@@ -74,6 +74,13 @@
       S.vendors.forEach(function (x) { if (x.name === n[0]) add(x); });
       S.budget.forEach(function (x) { if (x.cat === n[1]) add(x); });
     });
+    // K.updates: { t: table, where: {field: value}, from: {...}, to: {...} }. A field changes only if it still holds the old known value.
+    (K.updates || []).forEach(function (u) {
+      (S[u.t] || []).forEach(function (x) {
+        if (Object.keys(u.where).some(function (k) { return x[k] !== u.where[k]; })) return;
+        Object.keys(u.to).forEach(function (k) { if (String(x[k] == null ? '' : x[k]) === String(u.from[k])) x[k] = u.to[k]; });
+      });
+    });
     (K.done || []).forEach(function (t) { S.tasks.forEach(function (x) { if (x.text === t) x.done = true; }); });
     S.knownRev = rev;
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
@@ -216,21 +223,23 @@
   };
 
 
-  // ---------- vendor responses (js/responses.js, read only) ----------
-  var RESP = window.RESPONSES || [];
+  // ---------- company replies (js/brands.js, read only) ----------
+  var BR = window.BRANDS || [];
   V.responses = function () {
-    var h = '<h1>Vendor Responses</h1>';
-    if (!RESP.length) return h + '<p class="lede">Vendors that have written back, with the price and the highlights.</p><div class="card empty">' + esc(window.RESPONSES_NOTE || 'No replies yet.') + '</div>';
-    var rows = RESP.slice().sort(function (x, y) { return (x.total == null ? 1e12 : x.total) - (y.total == null ? 1e12 : y.total); });
-    h += '<p class="lede">' + rows.length + ' vendor' + (rows.length === 1 ? ' has' : 's have') + ' written back. Lowest total first.' + (window.RESPONSES_DATE ? ' Updated ' + esc(window.RESPONSES_DATE) + '.' : '') + '</p><div class="dir">';
+    var h = '<h1>Company Replies</h1>';
+    if (!BR.length) return h + '<div class="card empty">No companies asked yet.</div>';
+    var rank = { 'Yes': 0, 'Maybe': 1, 'No': 2, 'Auto reply': 3, '': 4 };
+    var rows = BR.map(function (r, i) { return { r: r, i: i }; }).sort(function (x, y) { return (rank[x.r[2]] - rank[y.r[2]]) || (x.i - y.i); }).map(function (x) { return x.r; });
+    var n = function (st) { return BR.filter(function (r) { return r[2] === st; }).length; };
+    var back = BR.length - n('');
+    h += '<p class="lede">We asked ' + BR.length + ' companies for free or discounted items' + (window.BRANDS_SENT ? ' on ' + esc(window.BRANDS_SENT) : '') + '. ' +
+      (back ? back + ' ' + (back === 1 ? 'has' : 'have') + ' written back: ' + n('Yes') + ' yes, ' + n('Maybe') + ' maybe, ' + n('No') + ' no, ' + n('Auto reply') + ' auto reply.' : 'No replies yet.') +
+      (window.BRANDS_DATE ? ' Updated ' + esc(window.BRANDS_DATE) + '.' : '') + '</p><div class="dir">';
     return h + rows.map(function (r) {
-      return '<div class="card vend"><div class="vh"><b>' + esc(r.name) + '</b><span class="city">' + esc(r.city || '') + '</span></div>' +
-        '<div>' + (r.food ? '<span class="pill">' + esc(r.food) + '</span>' : '') + (r.available ? '<span class="pill alt">' + esc(r.available) + '</span>' : '') + '</div>' +
-        (r.total != null ? '<div class="cmp">' + money(r.total) + ' <span>' + esc(r.basis || 'for about 150 guests') + '</span></div>' : '<div class="cmp none">No total yet</div>') +
-        (r.price ? '<div class="price">' + esc(r.price) + '</div>' : '') +
-        (r.fees ? '<div class="sub">Fees: ' + esc(r.fees) + '</div>' : '') +
-        (r.notes ? '<div class="sub">' + esc(r.notes) + '</div>' : '') +
-        (r.replied ? '<div class="sub">Replied ' + esc(r.replied) + '</div>' : '') + '</div>';
+      return '<div class="card vend"><div class="vh"><b>' + esc(r[0]) + '</b></div>' +
+        '<div><span class="pill' + (r[2] === 'Yes' ? '' : ' alt') + '">' + esc(r[2] || 'No reply yet') + '</span></div>' +
+        '<div class="price">Asked for: ' + esc(r[1]) + '</div>' +
+        (r[3] ? '<div class="sub">' + esc(r[3]) + '</div>' : '') + '</div>';
     }).join('') + '</div>';
   };
 

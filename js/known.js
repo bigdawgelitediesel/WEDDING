@@ -1,16 +1,19 @@
 // What is already known about the wedding. The site copies this into each device once per KNOWN_REV.
 // It only fills blanks: anything already typed on a device is left alone. Bump KNOWN_REV when this changes.
-window.KNOWN_REV = 8;
+window.KNOWN_REV = 9;
 window.KNOWN = {
   settings: { p1: 'Jacob', p2: 'Abby', date: '2027-07-17', venue: 'Elk Heart at Pine', city: 'Pine Bluffs, WY', budget: 20000, guestTarget: 150 },
 
   // [category, planned, actual, notes]
   budget: [
-    ['Venue', 6800, 6800, 'Elk Heart at Pine quote for 07/17/27. Includes ceremony site, reception barn, restrooms, parking, tables, chairs and decor pieces.'],
+    ['Venue', 6800, 6800, 'Elk Heart at Pine quote for 07/17/27. Includes ceremony site, reception barn, restrooms, parking, tables, chairs and decor pieces. Plus a $500 refundable damage deposit.'],
     ['Photography', 2000, 2000, 'Ethan Lowder, $2,000 flat. $100 non-refundable deposit goes toward the total. On site 2:00 PM to 10:00 PM (8 hours). 400+ edited photos within 1.5 months.'],
     ['Music', 1450, 1450, 'DJ.'],
     ['Invitations and paper', 166, 166, 'Invites.'],
-    ['Catering and bar', 1500, 0, 'Planned so far is only the venue bar team, about $1,500 (estimate). Alcohol is BYO. Food is not priced yet: quote requests are drafted to pizza, taco, BBQ and other caterers.']
+    ['Catering and bar', 2000, 2000, 'Catering, $2,000 total. Cocktail time is included.'],
+    ['Beef steer', 550, 550, 'Steer, $550.'],
+    ['Bar team', 1500, 0, 'Venue bar team, about $1,500 (estimate). Alcohol is BYO.'],
+    ['Flowers and decor', 1500, 0, 'Flowers, about $1,500. No exact price yet.']
   ],
 
   // [type, business, contact, phone or email, cost, status, notes]
@@ -19,7 +22,17 @@ window.KNOWN = {
     ['Photographer', 'Ethan Lowder', 'Ethan Lowder', '', 2000, 'Quoted', '$2,000 flat, $100 non-refundable deposit. On site 2:00 PM to 10:00 PM (8 hours). At least 400 edited photos within a month and a half. Gallery link expires after 2 months, so download the photos right away.'],
     ['DJ or band', '', '', '', 1450, 'Quoted', 'DJ, $1,450.'],
     ['Bartender', 'Elk Heart preferred bar team', '', '', 1500, 'Researching', 'About $1,500 (estimate). Using a bar team that is not on the venue list adds a $750 venue fee.'],
-    ['Caterer', '', '', '', 0, 'Contacted', 'Quote requests sent 12/09/26 to 80 caterers (pizza, tacos, BBQ, Italian, burgers) for about 150 guests. Replies are on the Responses tab.']
+    ['Caterer', '', '', '', 2000, 'Booked', 'Catering, $2,000 total. Cocktail time is included.'],
+    ['Florist', '', '', '', 1500, 'Booked', 'About $1,500. No exact price yet.']
+  ],
+  // Changes to numbers this file set earlier. A field changes only if it still holds the old value, so anything typed on a device stays.
+  updates: [
+    { t: 'budget', where: { cat: 'Catering and bar' },
+      from: { est: 1500, actual: 0, notes: 'Planned so far is only the venue bar team, about $1,500 (estimate). Alcohol is BYO. Food is not priced yet: quote requests are drafted to pizza, taco, BBQ and other caterers.' },
+      to: { est: 2000, actual: 2000, notes: 'Catering, $2,000 total. Cocktail time is included.' } },
+    { t: 'vendors', where: { type: 'Caterer', name: '' },
+      from: { cost: 0, status: 'Contacted', notes: 'Quote requests sent 12/09/26 to 80 caterers (pizza, tacos, BBQ, Italian, burgers) for about 150 guests. Replies are on the Responses tab.' },
+      to: { cost: 2000, status: 'Booked', notes: 'Catering, $2,000 total. Cocktail time is included.' } }
   ],
 
   // checklist items that are already done (matched by their text)
@@ -61,7 +74,8 @@ window.KNOWN = {
   ],
   // [business, text] added to that vendor's notes and matching budget row if the text is not already there
   addNotes: [
-    ['Ethan Lowder', 'Photography', 'On site 2:00 PM to 10:00 PM.']
+    ['Ethan Lowder', 'Photography', 'On site 2:00 PM to 10:00 PM.'],
+    ['Elk Heart at Pine', 'Venue', 'Plus a $500 refundable damage deposit.']
   ],
   done: ['Pick a date, or two backup dates', 'Rough guest count']
 };
