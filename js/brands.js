@@ -2,7 +2,7 @@
 // Each entry: [company, what we asked for, status, note]
 //   status: '' = no reply yet, 'Yes', 'No', 'Maybe' (wants more info, a form, or offered a discount), 'Auto reply'
 // The old caterer quotes are kept in js/responses-caterers.js, which the site no longer loads.
-window.BRANDS_DATE = 'Dec 14, 2026';
+window.BRANDS_DATE = 'Dec 15, 2026';
 window.BRANDS_SENT = 'Dec 14, 2026';
 window.BRANDS = [
   ['LMNT', 'Electrolyte packets for guests', 'No', 'Their event sample program is on pause. They pointed to their bundle: buy 3 boxes, get the 4th free.'],
@@ -48,7 +48,7 @@ window.BRANDS = [
   ['Wyoming Authentic Products', 'Beef sticks for guests', '', 'Wyoming company.'],
   ['Jackson Hole Buffalo Meat Co.', 'Buffalo jerky packs, or a bulk discount', 'Yes', '10 percent off a large jerky order.'],
   ['Cowboy Coffee Co.', 'About ten pounds of coffee', '', 'Wyoming company.'],
-  ['Snake River Roasting Co.', 'About ten pounds of coffee', '', 'Wyoming company.'],
+  ['Snake River Roasting Co.', 'About ten pounds of coffee', 'No', 'Wyoming company. No free coffee and no wholesale price for weddings. Can buy at the normal price.'],
   ['The Bunnery', 'Granola for guests', '', 'Wyoming company.'],
   ['Pine Coffee Supply', 'Five to ten pounds of coffee', '', 'Wyoming company.'],
   ['Horsetooth Hot Sauce', 'A case of hot sauce for the tables', '', ''],
@@ -58,7 +58,7 @@ window.BRANDS = [
   ['Mountain America Jerky', 'A few pounds of jerky', '', ''],
   ['Quinn Snacks', 'A few cases of snack bags', '', ''],
   ['Telluride Truffle', 'A discount on 150 truffles', '', ''],
-  ['Hi-Country Snack Foods', 'Snack sticks for guests', '', ''],
+  ['Hi-Country Snack Foods', 'Snack sticks for guests', '', 'Email is stuck. Gmail is still trying to deliver it.'],
   ['Bequet Confections', 'Caramels for guests, or a favor discount', 'Maybe', 'No free caramels. Sent a price list: favor boxes $1.75 each, favor bags $0.82 to $1.00 each, caramel is extra.'],
   ['Eva Gates Homemade Preserves', 'Small jars of huckleberry preserves', '', ''],
   ['The Huckleberry Patch', 'Huckleberry candy for guests', '', ''],
@@ -69,7 +69,7 @@ window.BRANDS = [
   ['Cummings Studio Chocolates', 'A discount on about 150 chocolates', '', ''],
   ['Startup Candy Company', 'Suckers or hard candy for guests', '', ''],
   ['Cox Honeyland', 'Honey sticks for guests', 'Yes', '150 honey sticks for $52.50 plus tax and shipping. Reply to order.'],
-  ['Dawson Taylor Coffee Roasters', 'A wholesale price on ten pounds of coffee', '', ''],
+  ['Dawson Taylor Coffee Roasters', 'A wholesale price on ten pounds of coffee', 'No', 'No discount offered. Happy to ship in July at the normal price.'],
   ['City Peanut Shop', 'About ten pounds of roasted nuts', '', ''],
   ['Baker\'s Candies', 'About ten pounds of meltaways', 'Yes', 'No donation, but outlet price of $12.95 a pound. Email them closer to the date.'],
   ['Tanka Bar', 'A bulk price on 150 bars', '', ''],
@@ -102,7 +102,7 @@ window.BRANDS = [
   ['Nantucket Spider', 'Ten or twelve bottles of bug spray', '', ''],
   ['Noshinku', 'Pocket hand sanitizers', '', ''],
   ['BucketGolf', 'One yard game set', 'Yes', 'Happy to give a discount. No amount yet. Sent a photo of custom hole flags from his own wedding.'],
-  ['Kitsch', 'Scrunchies or hair ties', '', ''],
+  ['Kitsch', 'Scrunchies or hair ties', 'Yes', 'No free product. Offered 30 percent off an order. The code is in the email.'],
   ['Ranger Station', 'A few candles for the wedding party', 'Auto reply', 'Automated answer, could not promise anything.'],
   ['Kimes Ranch', 'A wedding party discount on jeans', 'Auto reply', '']
 ];
