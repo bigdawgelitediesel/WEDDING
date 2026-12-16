@@ -33,6 +33,7 @@ window.KNOWN = {
   ],
   // Jake's budget: [item, about how much, note]. Shown under the main budget, never added to it.
   jake: [
+    ['Silverbelly Whiskey, 12 bottles', 480, 'About $40 a bottle, before tax and shipping. Buying 12 gets a Livin\' On Love lyric sheet signed by Alan Jackson. Wait for their answer before buying.'],
     ['Liquid Death water', 280, 'Two cans for each of 150 guests, about 300 cans. $250 to $280 at store prices.'],
     ['All alcohol: beer, wine and liquor', 2000, 'Beer, seltzers, wine and a good mix of the basic liquors for 150 guests. A heavy list prices out near $1,700, so $2,000 leaves room. Includes the beer for the beer steer. The bar cart gives a shopping list once it is booked.'],
     ['Jake\'s suit and clothing', 500, 'Suit, shirt, boots, hat and anything else Jake wears. Jake\'s own estimate.'],
