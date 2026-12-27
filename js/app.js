@@ -171,7 +171,7 @@
     return '<div class="bar"><i class="' + (whole && part > whole ? 'over' : '') + '" style="width:' + p + '%"></i></div>';
   }
   var foots = {
-    budget: function () { var s = stats(); return '<tr><td>Total</td><td class="num">' + money(s.planned) + '</td><td class="num">' + money(s.actual) + '</td><td class="num">' + money(s.paid) + '</td><td colspan="2">' + (s.budget ? money(s.budget - Math.max(s.planned, s.actual)) + ' left of ' + money(s.budget) : 'Set the total budget in Settings') + '</td></tr>'; },
+    budget: function () { var s = stats(); return '<tr><td>Total</td><td class="num">' + money(s.planned) + '</td><td class="num">' + money(s.actual) + '</td><td class="num">' + money(s.paid) + '</td><td colspan="2">' + (s.budget ? (function (l) { return l < 0 ? money(-l) + ' over ' + money(s.budget) : money(l) + ' left of ' + money(s.budget); })(s.budget - Math.max(s.planned, s.actual)) : 'Set the total budget in Settings') + '</td></tr>'; },
     vendors: function () { return '<tr><td colspan="4">Total</td><td class="num">' + money(sum(S.vendors, 'cost')) + '</td><td class="num">' + money(sum(S.vendors, 'deposit')) + '</td><td colspan="4">' + money(stats().owed) + ' still owed</td></tr>'; }
   };
 
