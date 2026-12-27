@@ -1,6 +1,6 @@
 // What is already known about the wedding. The site copies this into each device once per KNOWN_REV.
 // It only fills blanks: anything already typed on a device is left alone. Bump KNOWN_REV when this changes.
-window.KNOWN_REV = 21;
+window.KNOWN_REV = 22;
 window.KNOWN = {
   settings: { p1: 'Jacob', p2: 'Abby', date: '2027-07-17', venue: 'Elk Heart at Pine', city: 'Pine Bluffs, WY', budget: 20000, guestTarget: 150 },
 
@@ -20,7 +20,8 @@ window.KNOWN = {
     ['Bar team', 1500, 0, 'The I Do Bar Cart. This budget pays $1,500 of the bar team. Anything above that, about $390 with the higher package and an extra bar helper, Jacob will provide. $500 down holds the date. Alcohol is BYO.'],
     ['Flowers and decor', 2000, 0, 'Flowers, planned at $2,000. No exact price yet.'],
     ['Dress and alterations', 2848, 2848, 'Abby\'s wedding dress, $2,848. Paid $1,709, the last $1,139 is due in June.'],
-    ['Hair and makeup', 580, 580, 'Makeup artist, $580.']
+    ['Hair and makeup', 580, 580, 'Makeup artist, $580.'],
+    ['Cake and desserts', 1500, 1500, 'Cake and dessert, $1,500. Not paid yet.']
   ],
 
   // [type, business, contact, phone or email, cost, status, notes]
@@ -30,7 +31,8 @@ window.KNOWN = {
     ['DJ or band', '', '', '', 1450, 'Booked', 'DJ, $1,450.'],
     ['Bartender', 'Elk Heart preferred bar team', '', '', 1890, 'Researching', 'The I Do Bar Cart (Ali Meis), the venue preferred bar. Choosing between The Proposal, $1,495, and The Ceremony, $1,740. Plus $150 for an extra bar helper. Booking them waives the $750 outside bar fee.'],
     ['Caterer', '', '', '', 2000, 'Booked', 'Catering, $2,000 total. Cocktail time is included.'],
-    ['Florist', '', '', '', 2000, 'Booked', 'Planned at $2,000. No exact price yet.']
+    ['Florist', '', '', '', 2000, 'Booked', 'Planned at $2,000. No exact price yet.'],
+    ['Cake', '', '', '', 1500, 'Quoted', 'Cake and dessert, $1,500. Not paid yet.']
   ],
   // Jake's budget: [item, about how much, note]. Shown under the main budget, never added to it.
   jake: [
