@@ -1,6 +1,6 @@
 // What is already known about the wedding. The site copies this into each device once per KNOWN_REV.
 // It only fills blanks: anything already typed on a device is left alone. Bump KNOWN_REV when this changes.
-window.KNOWN_REV = 18;
+window.KNOWN_REV = 19;
 window.KNOWN = {
   settings: { p1: 'Jacob', p2: 'Abby', date: '2027-07-17', venue: 'Elk Heart at Pine', city: 'Pine Bluffs, WY', budget: 20000, guestTarget: 150 },
 
@@ -11,23 +11,23 @@ window.KNOWN = {
 
   // [category, planned, actual, notes]
   budget: [
-    ['Venue', 6800, 6800, 'Elk Heart at Pine quote for 07/17/27. Includes ceremony site, reception barn, restrooms, parking, tables, chairs and decor pieces. Plus a $500 refundable damage deposit.'],
-    ['Photography', 2000, 2000, 'Ethan Lowder, $2,000 flat. $100 non-refundable deposit goes toward the total. On site 2:00 PM to 10:00 PM (8 hours). 400+ edited photos within 1.5 months.'],
-    ['Music', 1450, 1450, 'DJ.'],
-    ['Invitations and paper', 166, 166, 'Invites.'],
-    ['Catering and bar', 2000, 2000, 'Catering, $2,000 total. Cocktail time is included.'],
-    ['Beer steer', 550, 550, 'Highland cow that carries beer in its saddle for guests, $550.'],
+    ['Venue', 6800, 6800, 'Elk Heart at Pine, booked for 07/17/27. Paid $2,000 deposit on Dec 13, 2026, $4,800 left. Includes ceremony site, reception barn, restrooms, parking, tables, chairs and decor pieces. Plus a $500 refundable damage deposit.'],
+    ['Photography', 2000, 2000, 'Ethan Lowder, $2,000 flat. Paid the $100 non-refundable deposit. The $1,900 balance is due two weeks before the wedding. On site 2:00 PM to 10:00 PM (8 hours). 400+ edited photos within 1.5 months.'],
+    ['Music', 1450, 1450, 'DJ, $1,450. Paid $450. The $1,000 balance is due two weeks before the wedding.'],
+    ['Invitations and paper', 166, 166, 'Save the dates, $166, paid in full. The invitations themselves are not priced yet.'],
+    ['Catering and bar', 2000, 2000, 'Catering, $2,000 total. Cocktail time is included. Paid $1,000 deposit on Dec 13, 2026, $1,000 left.'],
+    ['Beer steer', 554, 554, 'Highland cow that carries beer in its saddle for guests, $554. Paid $175 deposit on Dec 14, 2026, $379 left.'],
     ['Bar team', 1500, 0, 'The I Do Bar Cart. This budget pays $1,500 of the bar team. Anything above that, about $390 with the higher package and an extra bar helper, Jacob will provide. $500 down holds the date. Alcohol is BYO.'],
     ['Flowers and decor', 1500, 0, 'Flowers, about $1,500. No exact price yet.'],
-    ['Dress and alterations', 2000, 0, 'Abby\'s wedding dress, planned at $2,000.'],
-    ['Hair and makeup', 580, 0, 'Makeup artist, $580.']
+    ['Dress and alterations', 2848, 2848, 'Abby\'s wedding dress, $2,848. $1,139 is due in June.'],
+    ['Hair and makeup', 580, 580, 'Makeup artist, $580.']
   ],
 
   // [type, business, contact, phone or email, cost, status, notes]
   vendors: [
-    ['Venue', 'Elk Heart at Pine', '', '307-214-0088 / hello@elkheartatpine.com', 6800, 'Quoted', '6249 County Rd 211, Pine Bluffs, WY. elkheartatpine.com. 35 min from Cheyenne, 1 hr 15 min from Fort Collins. Holds 200 guests. Food trucks and outside caterers allowed if licensed and insured. BYO alcohol, served by a licensed and insured bar team, no cash bar. Everyone out and doors closed by midnight. Cobblestone Inn (40 rooms) is 3 miles away.'],
-    ['Photographer', 'Ethan Lowder', 'Ethan Lowder', '', 2000, 'Quoted', '$2,000 flat, $100 non-refundable deposit. On site 2:00 PM to 10:00 PM (8 hours). At least 400 edited photos within a month and a half. Gallery link expires after 2 months, so download the photos right away.'],
-    ['DJ or band', '', '', '', 1450, 'Quoted', 'DJ, $1,450.'],
+    ['Venue', 'Elk Heart at Pine', '', '307-214-0088 / hello@elkheartatpine.com', 6800, 'Booked', '6249 County Rd 211, Pine Bluffs, WY. elkheartatpine.com. 35 min from Cheyenne, 1 hr 15 min from Fort Collins. Holds 200 guests. Food trucks and outside caterers allowed if licensed and insured. BYO alcohol, served by a licensed and insured bar team, no cash bar. Everyone out and doors closed by midnight. Cobblestone Inn (40 rooms) is 3 miles away.'],
+    ['Photographer', 'Ethan Lowder', 'Ethan Lowder', '', 2000, 'Booked', '$2,000 flat, $100 non-refundable deposit. On site 2:00 PM to 10:00 PM (8 hours). At least 400 edited photos within a month and a half. Gallery link expires after 2 months, so download the photos right away.'],
+    ['DJ or band', '', '', '', 1450, 'Booked', 'DJ, $1,450.'],
     ['Bartender', 'Elk Heart preferred bar team', '', '', 1890, 'Researching', 'The I Do Bar Cart (Ali Meis), the venue preferred bar. Choosing between The Proposal, $1,495, and The Ceremony, $1,740. Plus $150 for an extra bar helper. Booking them waives the $750 outside bar fee.'],
     ['Caterer', '', '', '', 2000, 'Booked', 'Catering, $2,000 total. Cocktail time is included.'],
     ['Florist', '', '', '', 1500, 'Booked', 'About $1,500. No exact price yet.']
@@ -62,7 +62,44 @@ window.KNOWN = {
       to: { est: 1500, notes: 'The I Do Bar Cart. This budget pays $1,500 of the bar team. Anything above that, about $390 with the higher package and an extra bar helper, Jacob will provide. $500 down holds the date. Alcohol is BYO.' } },
     { t: 'vendors', where: { type: 'Bartender', name: 'Elk Heart preferred bar team' },
       from: { cost: 1740, notes: 'The I Do Bar Cart (Ali Meis), the venue preferred bar. Choosing between The Proposal, $1,495, and The Ceremony, $1,740. Booking them waives the $750 outside bar fee.' },
-      to: { cost: 1890, notes: 'The I Do Bar Cart (Ali Meis), the venue preferred bar. Choosing between The Proposal, $1,495, and The Ceremony, $1,740. Plus $150 for an extra bar helper. Booking them waives the $750 outside bar fee.' } }
+      to: { cost: 1890, notes: 'The I Do Bar Cart (Ali Meis), the venue preferred bar. Choosing between The Proposal, $1,495, and The Ceremony, $1,740. Plus $150 for an extra bar helper. Booking them waives the $750 outside bar fee.' } },
+    // Dec 26, 2026: amounts and payments from the Purchases tab of the Our Wedding Google Sheet.
+    { t: 'budget', where: { cat: 'Venue' },
+      from: { paid: 0, notes: 'Elk Heart at Pine quote for 07/17/27. Includes ceremony site, reception barn, restrooms, parking, tables, chairs and decor pieces. Plus a $500 refundable damage deposit.' },
+      to: { paid: 2000, notes: 'Elk Heart at Pine, booked for 07/17/27. Paid $2,000 deposit on Dec 13, 2026, $4,800 left. Includes ceremony site, reception barn, restrooms, parking, tables, chairs and decor pieces. Plus a $500 refundable damage deposit.' } },
+    { t: 'budget', where: { cat: 'Photography' },
+      from: { paid: 0, notes: 'Ethan Lowder, $2,000 flat. $100 non-refundable deposit goes toward the total. On site 2:00 PM to 10:00 PM (8 hours). 400+ edited photos within 1.5 months.' },
+      to: { paid: 100, notes: 'Ethan Lowder, $2,000 flat. Paid the $100 non-refundable deposit. The $1,900 balance is due two weeks before the wedding. On site 2:00 PM to 10:00 PM (8 hours). 400+ edited photos within 1.5 months.' } },
+    { t: 'budget', where: { cat: 'Music' },
+      from: { paid: 0, notes: 'DJ.' },
+      to: { paid: 450, notes: 'DJ, $1,450. Paid $450. The $1,000 balance is due two weeks before the wedding.' } },
+    { t: 'budget', where: { cat: 'Invitations and paper' },
+      from: { paid: 0, notes: 'Invites.' },
+      to: { paid: 166, notes: 'Save the dates, $166, paid in full. The invitations themselves are not priced yet.' } },
+    { t: 'budget', where: { cat: 'Catering and bar' },
+      from: { paid: 0, notes: 'Catering, $2,000 total. Cocktail time is included.' },
+      to: { paid: 1000, notes: 'Catering, $2,000 total. Cocktail time is included. Paid $1,000 deposit on Dec 13, 2026, $1,000 left.' } },
+    { t: 'budget', where: { cat: 'Beer steer' },
+      from: { est: 550, actual: 550, paid: 0, notes: 'Highland cow that carries beer in its saddle for guests, $550.' },
+      to: { est: 554, actual: 554, paid: 175, notes: 'Highland cow that carries beer in its saddle for guests, $554. Paid $175 deposit on Dec 14, 2026, $379 left.' } },
+    { t: 'budget', where: { cat: 'Dress and alterations' },
+      from: { est: 2000, actual: 0, notes: 'Abby\'s wedding dress, planned at $2,000.' },
+      to: { est: 2848, actual: 2848, notes: 'Abby\'s wedding dress, $2,848. $1,139 is due in June.' } },
+    { t: 'budget', where: { cat: 'Hair and makeup' },
+      from: { actual: 0 },
+      to: { actual: 580 } },
+    { t: 'vendors', where: { type: 'Venue', name: 'Elk Heart at Pine' },
+      from: { deposit: 0, status: 'Quoted' },
+      to: { deposit: 2000, status: 'Booked' } },
+    { t: 'vendors', where: { type: 'Photographer', name: 'Ethan Lowder' },
+      from: { deposit: 0, due: '', status: 'Quoted' },
+      to: { deposit: 100, due: '2027-07-03', status: 'Booked' } },
+    { t: 'vendors', where: { type: 'DJ or band', name: '' },
+      from: { deposit: 0, due: '', status: 'Quoted' },
+      to: { deposit: 450, due: '2027-07-03', status: 'Booked' } },
+    { t: 'vendors', where: { type: 'Caterer', name: '' },
+      from: { deposit: 0 },
+      to: { deposit: 1000 } }
   ],
 
   // checklist items that are already done (matched by their text)
