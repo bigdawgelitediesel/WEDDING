@@ -1,6 +1,6 @@
 // What is already known about the wedding. The site copies this into each device once per KNOWN_REV.
 // It only fills blanks: anything already typed on a device is left alone. Bump KNOWN_REV when this changes.
-window.KNOWN_REV = 20;
+window.KNOWN_REV = 21;
 window.KNOWN = {
   settings: { p1: 'Jacob', p2: 'Abby', date: '2027-07-17', venue: 'Elk Heart at Pine', city: 'Pine Bluffs, WY', budget: 20000, guestTarget: 150 },
 
@@ -18,7 +18,7 @@ window.KNOWN = {
     ['Catering and bar', 2000, 2000, 'Catering, $2,000 total. Cocktail time is included. Paid $1,000 deposit on Dec 13, 2026, $1,000 left.'],
     ['Beer steer', 554, 554, 'Highland cow that carries beer in its saddle for guests, $554. Paid $175 deposit on Dec 14, 2026, $379 left.'],
     ['Bar team', 1500, 0, 'The I Do Bar Cart. This budget pays $1,500 of the bar team. Anything above that, about $390 with the higher package and an extra bar helper, Jacob will provide. $500 down holds the date. Alcohol is BYO.'],
-    ['Flowers and decor', 1500, 0, 'Flowers, about $1,500. No exact price yet.'],
+    ['Flowers and decor', 2000, 0, 'Flowers, planned at $2,000. No exact price yet.'],
     ['Dress and alterations', 2848, 2848, 'Abby\'s wedding dress, $2,848. Paid $1,709, the last $1,139 is due in June.'],
     ['Hair and makeup', 580, 580, 'Makeup artist, $580.']
   ],
@@ -30,7 +30,7 @@ window.KNOWN = {
     ['DJ or band', '', '', '', 1450, 'Booked', 'DJ, $1,450.'],
     ['Bartender', 'Elk Heart preferred bar team', '', '', 1890, 'Researching', 'The I Do Bar Cart (Ali Meis), the venue preferred bar. Choosing between The Proposal, $1,495, and The Ceremony, $1,740. Plus $150 for an extra bar helper. Booking them waives the $750 outside bar fee.'],
     ['Caterer', '', '', '', 2000, 'Booked', 'Catering, $2,000 total. Cocktail time is included.'],
-    ['Florist', '', '', '', 1500, 'Booked', 'About $1,500. No exact price yet.']
+    ['Florist', '', '', '', 2000, 'Booked', 'Planned at $2,000. No exact price yet.']
   ],
   // Jake's budget: [item, about how much, note]. Shown under the main budget, never added to it.
   jake: [
@@ -103,7 +103,14 @@ window.KNOWN = {
     // Dec 26, 2026: Jake says $1,709 of the dress is paid.
     { t: 'budget', where: { cat: 'Dress and alterations' },
       from: { paid: 0, notes: 'Abby\'s wedding dress, $2,848. $1,139 is due in June.' },
-      to: { paid: 1709, notes: 'Abby\'s wedding dress, $2,848. Paid $1,709, the last $1,139 is due in June.' } }
+      to: { paid: 1709, notes: 'Abby\'s wedding dress, $2,848. Paid $1,709, the last $1,139 is due in June.' } },
+    // Dec 26, 2026: Jake, "Keep flowers on there at 2000".
+    { t: 'budget', where: { cat: 'Flowers and decor' },
+      from: { est: 1500, notes: 'Flowers, about $1,500. No exact price yet.' },
+      to: { est: 2000, notes: 'Flowers, planned at $2,000. No exact price yet.' } },
+    { t: 'vendors', where: { type: 'Florist', name: '' },
+      from: { cost: 1500, notes: 'About $1,500. No exact price yet.' },
+      to: { cost: 2000, notes: 'Planned at $2,000. No exact price yet.' } }
   ],
 
   // checklist items that are already done (matched by their text)
