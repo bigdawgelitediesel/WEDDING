@@ -1,6 +1,6 @@
 // What is already known about the wedding. The site copies this into each device once per KNOWN_REV.
 // It only fills blanks: anything already typed on a device is left alone. Bump KNOWN_REV when this changes.
-window.KNOWN_REV = 22;
+window.KNOWN_REV = 23;
 window.KNOWN = {
   settings: { p1: 'Jacob', p2: 'Abby', date: '2027-07-17', venue: 'Elk Heart at Pine', city: 'Pine Bluffs, WY', budget: 20000, guestTarget: 150 },
 
@@ -15,9 +15,9 @@ window.KNOWN = {
     ['Photography', 2000, 2000, 'Ethan Lowder, $2,000 flat. Paid the $100 non-refundable deposit. The $1,900 balance is due two weeks before the wedding. On site 2:00 PM to 10:00 PM (8 hours). 400+ edited photos within 1.5 months.'],
     ['Music', 1450, 1450, 'DJ, $1,450. Paid $450. The $1,000 balance is due two weeks before the wedding.'],
     ['Invitations and paper', 166, 166, 'Save the dates, $166, paid in full. The invitations themselves are not priced yet.'],
-    ['Catering and bar', 2000, 2000, 'Catering, $2,000 total. Cocktail time is included. Paid $1,000 deposit on Dec 13, 2026, $1,000 left.'],
+    ['Catering and bar', 2000, 2000, 'Catering, $2,000, just the food for dinner. Paid $1,000 deposit on Dec 13, 2026, $1,000 left.'],
     ['Beer steer', 554, 554, 'Highland cow that carries beer in its saddle for guests, $554. Paid $175 deposit on Dec 14, 2026, $379 left.'],
-    ['Bar team', 1500, 0, 'The I Do Bar Cart. This budget pays $1,500 of the bar team. Anything above that, about $390 with the higher package and an extra bar helper, Jacob will provide. $500 down holds the date. Alcohol is BYO.'],
+    ['Bar team', 1500, 1500, 'Bartender, $1,950 total. This budget pays $1,500 of it; the other $450 is on Jake\'s Budget below. $500 down holds the date. Alcohol is BYO.'],
     ['Flowers and decor', 2000, 0, 'Flowers, planned at $2,000. No exact price yet.'],
     ['Dress and alterations', 2848, 2848, 'Abby\'s wedding dress, $2,848. Paid $1,709, the last $1,139 is due in June.'],
     ['Hair and makeup', 580, 580, 'Makeup artist, $580.'],
@@ -29,8 +29,8 @@ window.KNOWN = {
     ['Venue', 'Elk Heart at Pine', '', '307-214-0088 / hello@elkheartatpine.com', 6800, 'Booked', '6249 County Rd 211, Pine Bluffs, WY. elkheartatpine.com. 35 min from Cheyenne, 1 hr 15 min from Fort Collins. Holds 200 guests. Food trucks and outside caterers allowed if licensed and insured. BYO alcohol, served by a licensed and insured bar team, no cash bar. Everyone out and doors closed by midnight. Cobblestone Inn (40 rooms) is 3 miles away.'],
     ['Photographer', 'Ethan Lowder', 'Ethan Lowder', '', 2000, 'Booked', '$2,000 flat, $100 non-refundable deposit. On site 2:00 PM to 10:00 PM (8 hours). At least 400 edited photos within a month and a half. Gallery link expires after 2 months, so download the photos right away.'],
     ['DJ or band', '', '', '', 1450, 'Booked', 'DJ, $1,450.'],
-    ['Bartender', 'Elk Heart preferred bar team', '', '', 1890, 'Researching', 'The I Do Bar Cart (Ali Meis), the venue preferred bar. Choosing between The Proposal, $1,495, and The Ceremony, $1,740. Plus $150 for an extra bar helper. Booking them waives the $750 outside bar fee.'],
-    ['Caterer', '', '', '', 2000, 'Booked', 'Catering, $2,000 total. Cocktail time is included.'],
+    ['Bartender', 'Elk Heart preferred bar team', '', '', 1950, 'Quoted', 'The I Do Bar Cart (Ali Meis), the venue preferred bar. $1,950 total (Jake, Dec 26). The main budget pays $1,500 and Jake pays the other $450. Booking them waives the $750 outside bar fee.'],
+    ['Caterer', '', '', '', 2000, 'Booked', 'Catering, $2,000, just the food for dinner. Paid $1,000 deposit on Dec 13, 2026, $1,000 left.'],
     ['Florist', '', '', '', 2000, 'Booked', 'Planned at $2,000. No exact price yet.'],
     ['Cake', '', '', '', 1500, 'Quoted', 'Cake and dessert, $1,500. Not paid yet.']
   ],
@@ -40,7 +40,7 @@ window.KNOWN = {
     ['Liquid Death water', 280, 'Two cans for each of 150 guests, about 300 cans. $250 to $280 at store prices.'],
     ['All alcohol: beer, wine and liquor', 2000, 'Beer, seltzers, wine and a good mix of the basic liquors for 150 guests. A heavy list prices out near $1,700, so $2,000 leaves room. Includes the beer for the beer steer. The bar cart gives a shopping list once it is booked.'],
     ['Jake\'s suit and clothing', 500, 'Suit, shirt, boots, hat and anything else Jake wears. Jake\'s own estimate.'],
-    ['Bar team, the part over $1,500', 390, 'The I Do Bar Cart higher package ($1,740) plus an extra bar helper ($150) is $1,890. The main budget pays $1,500. With the middle package this drops to about $145.']
+    ['Bar team, the part over $1,500', 450, 'The bartender is $1,950 total. The main budget pays $1,500, so this covers the other $450.']
   ],
   // Changes to numbers this file set earlier. A field changes only if it still holds the old value, so anything typed on a device stays.
   updates: [
@@ -112,7 +112,21 @@ window.KNOWN = {
       to: { est: 2000, notes: 'Flowers, planned at $2,000. No exact price yet.' } },
     { t: 'vendors', where: { type: 'Florist', name: '' },
       from: { cost: 1500, notes: 'About $1,500. No exact price yet.' },
-      to: { cost: 2000, notes: 'Planned at $2,000. No exact price yet.' } }
+      to: { cost: 2000, notes: 'Planned at $2,000. No exact price yet.' } },
+    // Dec 26, 2026: Jake, "bar tender is 1950". Main budget keeps $1,500, Jake's Budget takes the other $450.
+    { t: 'budget', where: { cat: 'Bar team' },
+      from: { actual: 0, notes: 'The I Do Bar Cart. This budget pays $1,500 of the bar team. Anything above that, about $390 with the higher package and an extra bar helper, Jacob will provide. $500 down holds the date. Alcohol is BYO.' },
+      to: { actual: 1500, notes: 'Bartender, $1,950 total. This budget pays $1,500 of it; the other $450 is on Jake\'s Budget below. $500 down holds the date. Alcohol is BYO.' } },
+    { t: 'vendors', where: { type: 'Bartender', name: 'Elk Heart preferred bar team' },
+      from: { cost: 1890, status: 'Researching', notes: 'The I Do Bar Cart (Ali Meis), the venue preferred bar. Choosing between The Proposal, $1,495, and The Ceremony, $1,740. Plus $150 for an extra bar helper. Booking them waives the $750 outside bar fee.' },
+      to: { cost: 1950, status: 'Quoted', notes: 'The I Do Bar Cart (Ali Meis), the venue preferred bar. $1,950 total (Jake, Dec 26). The main budget pays $1,500 and Jake pays the other $450. Booking them waives the $750 outside bar fee.' } },
+    // Dec 26, 2026: Jake, "Catering is 2000 just for the food for dinner" (cocktail time is not in it).
+    { t: 'budget', where: { cat: 'Catering and bar' },
+      from: { notes: 'Catering, $2,000 total. Cocktail time is included. Paid $1,000 deposit on Dec 13, 2026, $1,000 left.' },
+      to: { notes: 'Catering, $2,000, just the food for dinner. Paid $1,000 deposit on Dec 13, 2026, $1,000 left.' } },
+    { t: 'vendors', where: { type: 'Caterer', name: '' },
+      from: { notes: 'Catering, $2,000 total. Cocktail time is included.' },
+      to: { notes: 'Catering, $2,000, just the food for dinner. Paid $1,000 deposit on Dec 13, 2026, $1,000 left.' } }
   ],
 
   // checklist items that are already done (matched by their text)
