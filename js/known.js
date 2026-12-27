@@ -1,6 +1,6 @@
 // What is already known about the wedding. The site copies this into each device once per KNOWN_REV.
 // It only fills blanks: anything already typed on a device is left alone. Bump KNOWN_REV when this changes.
-window.KNOWN_REV = 19;
+window.KNOWN_REV = 20;
 window.KNOWN = {
   settings: { p1: 'Jacob', p2: 'Abby', date: '2027-07-17', venue: 'Elk Heart at Pine', city: 'Pine Bluffs, WY', budget: 20000, guestTarget: 150 },
 
@@ -19,7 +19,7 @@ window.KNOWN = {
     ['Beer steer', 554, 554, 'Highland cow that carries beer in its saddle for guests, $554. Paid $175 deposit on Dec 14, 2026, $379 left.'],
     ['Bar team', 1500, 0, 'The I Do Bar Cart. This budget pays $1,500 of the bar team. Anything above that, about $390 with the higher package and an extra bar helper, Jacob will provide. $500 down holds the date. Alcohol is BYO.'],
     ['Flowers and decor', 1500, 0, 'Flowers, about $1,500. No exact price yet.'],
-    ['Dress and alterations', 2848, 2848, 'Abby\'s wedding dress, $2,848. $1,139 is due in June.'],
+    ['Dress and alterations', 2848, 2848, 'Abby\'s wedding dress, $2,848. Paid $1,709, the last $1,139 is due in June.'],
     ['Hair and makeup', 580, 580, 'Makeup artist, $580.']
   ],
 
@@ -99,7 +99,11 @@ window.KNOWN = {
       to: { deposit: 450, due: '2027-07-03', status: 'Booked' } },
     { t: 'vendors', where: { type: 'Caterer', name: '' },
       from: { deposit: 0 },
-      to: { deposit: 1000 } }
+      to: { deposit: 1000 } },
+    // Dec 26, 2026: Jake says $1,709 of the dress is paid.
+    { t: 'budget', where: { cat: 'Dress and alterations' },
+      from: { paid: 0, notes: 'Abby\'s wedding dress, $2,848. $1,139 is due in June.' },
+      to: { paid: 1709, notes: 'Abby\'s wedding dress, $2,848. Paid $1,709, the last $1,139 is due in June.' } }
   ],
 
   // checklist items that are already done (matched by their text)
